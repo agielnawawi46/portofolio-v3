@@ -53,11 +53,11 @@ export default function HeroSection({
   return (
     <section
       id="hero"
-      className="relative z-0 overflow-hidden grid grid-cols-1 lg:grid-cols-2 lg:min-h-[calc(100vh-175px)] border-b-[3px] border-black"
+      className="relative z-0 overflow-hidden grid grid-cols-1 md:grid-cols-2 md:min-h-[calc(100vh-230px)] lg:min-h-[calc(100vh-175px)] border-b-[3px] border-black"
       aria-label="Hero section"
     >
       {/* ── LEFT COLUMN: Grid Canvas + Intro + CTAs ── */}
-      <div className="hero-grid-bg px-6 py-6 sm:px-10 sm:py-7 lg:px-12 xl:px-16 lg:py-6 border-b-[3px] lg:border-b-0 lg:border-r-[3px] border-black flex flex-col justify-center">
+      <div className="hero-grid-bg px-5 py-3.5 sm:px-8 sm:py-4 md:px-6 md:py-5 lg:px-10 xl:px-16 lg:py-6 border-b-[3px] md:border-b-0 md:border-r-[3px] border-black flex flex-col justify-center">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -66,26 +66,26 @@ export default function HeroSection({
           className={`w-full max-w-xl section-focus-content ${isBlurred ? 'section-focus-blurred' : ''}`}
         >
           {/* Purple Greeting Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#7B4DFF] text-white -rotate-1 mb-3.5">
-            <span className="font-mono-brutal text-[11px] font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-0.5 sm:py-1 bg-[#7B4DFF] text-white -rotate-1 mb-2 sm:mb-3">
+            <span className="font-mono-brutal text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
               HEY, I&apos;M {personal.firstName} 👋
             </span>
           </div>
 
           {/* Heavy Neo-Brutalist Display Title */}
-          <h1 className="font-display text-[2rem] sm:text-5xl lg:text-[2.95rem] xl:text-[3.8rem] font-black uppercase leading-[0.94] tracking-tight text-black mb-3.5">
+          <h1 className="font-display text-[1.75rem] sm:text-4xl md:text-[2.25rem] lg:text-[2.95rem] xl:text-[3.8rem] font-black uppercase leading-[0.94] tracking-tight text-black mb-2 sm:mb-3">
             FULL-STACK
             <br />
             DEVELOPER
           </h1>
 
           {/* Concise Bio */}
-          <p className="font-mono-brutal text-xs sm:text-sm leading-relaxed text-black/85 mb-5 max-w-lg">
+          <p className="font-mono-brutal text-[11px] sm:text-xs xl:text-sm leading-snug sm:leading-relaxed text-black/85 mb-3 sm:mb-4 xl:mb-5 max-w-lg">
             {personal.shortBio}
           </p>
 
           {/* Primary Action Buttons */}
-          <div className="flex flex-wrap items-center gap-3.5 mb-5">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 mb-3 sm:mb-4 xl:mb-5">
             <a
               href="#projects"
               onClick={(e) => {
@@ -94,7 +94,7 @@ export default function HeroSection({
                 smoothScrollToSection('projects', 680)
                 window.history.replaceState(null, '', '#projects')
               }}
-              className="nb-btn bg-[#B6F336] text-black px-5 py-2.5 text-xs"
+              className="nb-btn bg-[#B6F336] text-black px-4 py-2 sm:px-5 sm:py-2.5 text-[11px] sm:text-xs"
             >
               <span>VIEW MY WORK</span>
               <ArrowUpRight size={15} strokeWidth={2.5} />
@@ -103,7 +103,7 @@ export default function HeroSection({
             <button
               type="button"
               onClick={onOpenResume}
-              className="nb-btn bg-white text-black px-5 py-2.5 text-xs"
+              className="nb-btn bg-white text-black px-4 py-2 sm:px-5 sm:py-2.5 text-[11px] sm:text-xs"
             >
               <span>DOWNLOAD RESUME</span>
               <ArrowDown size={15} strokeWidth={2.5} />
@@ -112,10 +112,10 @@ export default function HeroSection({
 
           {/* Connect With Me Row */}
           <div>
-            <p className="font-mono-brutal text-[10px] font-bold uppercase tracking-widest text-black/75 mb-2.5">
+            <p className="font-mono-brutal text-[10px] font-bold uppercase tracking-widest text-black/75 mb-1.5 sm:mb-2.5">
               CONNECT WITH ME
             </p>
-            <SocialButtonsRow onEmailClick={onOpenContact} />
+            <SocialButtonsRow onEmailClick={onOpenContact} sizeClass="size-8 sm:size-9" />
           </div>
         </motion.div>
       </div>
@@ -128,14 +128,14 @@ export default function HeroSection({
         className="pink-dot-bg flex relative overflow-hidden"
       >
         <div
-          className={`relative flex-1 px-5 py-8 sm:px-10 sm:py-16 md:py-14 lg:px-8 lg:py-14 xl:px-10 xl:py-5 flex items-center justify-center section-focus-content ${
+          className={`relative flex-1 px-4 py-3.5 sm:px-8 sm:py-5 md:px-5 md:py-5 lg:px-8 lg:py-12 xl:px-10 xl:py-5 flex items-center justify-center section-focus-content ${
             isBlurred ? 'section-focus-blurred' : ''
           }`}
         >
         {/* Top-Left Floating Status Sticker */}
         <motion.div
           style={shouldReduceMotion ? undefined : { x: codeShiftX, y: codeShiftY, willChange: 'transform' }}
-          className="hidden sm:block absolute top-3.5 left-4 lg:top-4 lg:left-4 xl:top-6 xl:left-6 z-20 pointer-events-none select-none"
+          className="hidden sm:block md:hidden lg:block absolute top-3.5 left-4 lg:top-4 lg:left-4 xl:top-6 xl:left-6 z-20 pointer-events-none select-none"
         >
           <div
             className={`inline-flex items-center gap-2 px-3 py-1.5 bg-white border-2 border-black shadow-[4px_4px_0px_#000] ${shouldReduceMotion ? '-rotate-2' : 'anim-float-sticker-a'
@@ -151,7 +151,7 @@ export default function HeroSection({
         {/* Top-Right Floating Location / Edition Pill */}
         <motion.div
           style={shouldReduceMotion ? undefined : { x: limeShiftX, y: limeShiftY, willChange: 'transform' }}
-          className="hidden sm:block absolute top-3.5 right-4 lg:top-4 lg:right-4 xl:top-6 xl:right-6 z-20 pointer-events-none select-none"
+          className="hidden sm:block md:hidden lg:block absolute top-3.5 right-4 lg:top-4 lg:right-4 xl:top-6 xl:right-6 z-20 pointer-events-none select-none"
         >
           <div
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FDE047] border-2 border-black shadow-[4px_4px_0px_#000] ${shouldReduceMotion ? 'rotate-2' : 'anim-float-sticker-b'
@@ -166,7 +166,7 @@ export default function HeroSection({
         {/* Bottom-Left Floating Stack Chip + Geometric Accent */}
         <motion.div
           style={shouldReduceMotion ? undefined : { x: photoShiftX, y: photoShiftY, willChange: 'transform' }}
-          className="hidden sm:flex flex-row md:flex-col items-start gap-2.5 absolute bottom-3.5 left-4 lg:bottom-4 lg:left-4 xl:bottom-6 xl:left-6 z-20 pointer-events-none select-none"
+          className="hidden sm:flex md:hidden lg:flex flex-row md:flex-col items-start gap-2.5 absolute bottom-3.5 left-4 lg:bottom-4 lg:left-4 xl:bottom-6 xl:left-6 z-20 pointer-events-none select-none"
         >
           <div
             className={`px-3 py-1.5 bg-[#B6F336] border-2 border-black shadow-[4px_4px_0px_#000] ${shouldReduceMotion ? '-rotate-2' : 'anim-float-sticker-b'
@@ -177,7 +177,7 @@ export default function HeroSection({
             </span>
           </div>
           <div
-            className={`hidden md:block lg:hidden xl:block px-2.5 py-1 bg-[#7B4DFF] text-white border-2 border-black shadow-[3px_3px_0px_#000] ${shouldReduceMotion ? 'rotate-1' : 'anim-float-sticker-a'
+            className={`hidden xl:block px-2.5 py-1 bg-[#7B4DFF] text-white border-2 border-black shadow-[3px_3px_0px_#000] ${shouldReduceMotion ? 'rotate-1' : 'anim-float-sticker-a'
               }`}
           >
             <span className="font-mono-brutal text-[10px] font-bold uppercase tracking-wider">
@@ -189,7 +189,7 @@ export default function HeroSection({
         {/* Middle-Right Floating Mini Window & Geometric Accent */}
         <motion.div
           style={shouldReduceMotion ? undefined : { x: codeShiftX, y: codeShiftY, willChange: 'transform' }}
-          className="hidden md:flex lg:hidden xl:flex flex-col items-end gap-3 absolute top-[44%] -translate-y-1/2 right-4 lg:right-5 xl:right-6 z-20 pointer-events-none select-none"
+          className="hidden xl:flex flex-col items-end gap-3 absolute top-[44%] -translate-y-1/2 right-6 z-20 pointer-events-none select-none"
         >
           {/* Compact Mini Terminal Card on xl+ screens */}
           <div
@@ -245,7 +245,7 @@ export default function HeroSection({
         {/* Bottom-Right Spinning Neo-Brutalist Badge */}
         <motion.div
           style={shouldReduceMotion ? undefined : { x: limeShiftX, y: limeShiftY, willChange: 'transform' }}
-          className="hidden md:block lg:hidden xl:block absolute bottom-5 right-5 lg:bottom-6 lg:right-6 z-10 pointer-events-none select-none"
+          className="hidden sm:block md:hidden xl:block absolute bottom-3.5 right-4 xl:bottom-6 xl:right-6 z-10 pointer-events-none select-none"
           aria-hidden="true"
         >
           <div className={shouldReduceMotion ? '' : 'anim-spin-star'}>
@@ -264,7 +264,7 @@ export default function HeroSection({
           whileInView={{ opacity: 1, scale: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.45, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full max-w-[350px] sm:max-w-[400px] md:max-w-[430px] lg:max-w-[390px] xl:max-w-[450px] pb-2 pt-2"
+          className="relative w-full max-w-[315px] sm:max-w-[360px] md:max-w-[330px] lg:max-w-[380px] xl:max-w-[450px] py-1 sm:py-2"
         >
           {/* Smooth Spinning Neo-Brutalist Starburst Sticker */}
           <div
@@ -283,7 +283,7 @@ export default function HeroSection({
           </div>
 
           {/* Photo Wrapper positioned slightly left so lime offset & code card align like reference */}
-          <div className="relative w-[205px] sm:w-[235px] md:w-[250px] lg:w-[230px] xl:w-[280px] h-[245px] sm:h-[275px] md:h-[290px] lg:h-[268px] xl:h-[315px] ml-1 sm:ml-4 group">
+          <div className="relative w-[142px] sm:w-[175px] md:w-[190px] lg:w-[225px] xl:w-[280px] h-[168px] sm:h-[205px] md:h-[222px] lg:h-[260px] xl:h-[315px] ml-1 sm:ml-3 xl:ml-4 group">
             {/* Offset Lime Square Behind Portrait (Top-Right): Mouse Parallax + GPU Float */}
             <motion.div
               style={
@@ -291,7 +291,7 @@ export default function HeroSection({
                   ? undefined
                   : { x: limeShiftX, y: limeShiftY, willChange: 'transform' }
               }
-              className="absolute -top-3.5 -right-3.5 w-full h-full"
+              className="absolute -top-2.5 -right-2.5 sm:-top-3 sm:-right-3 xl:-top-3.5 xl:-right-3.5 w-full h-full"
               aria-hidden="true"
             >
               <div
@@ -329,13 +329,13 @@ export default function HeroSection({
                 ? undefined
                 : { x: codeShiftX, y: codeShiftY, willChange: 'transform' }
             }
-            className="relative z-20 -mt-14 sm:-mt-16 xl:-mt-20 ml-auto w-[92%] sm:w-[310px] md:w-[330px] lg:w-[300px] xl:w-[345px]"
+            className="relative z-20 -mt-10 sm:-mt-12 md:-mt-14 xl:-mt-20 ml-auto w-[84%] sm:w-[285px] md:w-[265px] lg:w-[300px] xl:w-[345px]"
           >
             <div
-              className={`w-full bg-[#7B4DFF] border-[3px] border-black shadow-[5px_5px_0px_#000] p-3.5 sm:p-4 text-white transition-transform duration-300 ease-out hover:scale-[1.02] ${shouldReduceMotion ? '' : 'anim-float-code'
+              className={`w-full bg-[#7B4DFF] border-[3px] border-black shadow-[5px_5px_0px_#000] p-2.5 sm:p-3 xl:p-4 text-white transition-transform duration-300 ease-out hover:scale-[1.02] ${shouldReduceMotion ? '' : 'anim-float-code'
                 }`}
             >
-              <pre className="font-mono-brutal text-[11px] sm:text-xs leading-relaxed overflow-x-auto">
+              <pre className="font-mono-brutal text-[10px] sm:text-[11px] xl:text-xs leading-snug sm:leading-relaxed overflow-x-auto">
                 <code>
                   <span className="text-white/90">&gt; const developer = &#123;</span>
                   {'\n'}
