@@ -1,258 +1,377 @@
-import { motion } from 'framer-motion'
-import type { Variants } from 'framer-motion'
-import { ArrowRight, Mail } from 'lucide-react'
+import { useRef } from 'react'
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 import { portfolioData } from '../data/portfolioData'
-import { useLanguage } from '../context/LanguageContext'
+import { smoothScrollToSection } from '../utils/smoothScroll'
+import { SocialButtonsRow } from './SocialIcons'
+import SectionFocusVeil from './SectionFocusVeil'
 
-const springSmooth = { type: "spring" as const, stiffness: 60, damping: 18 }
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { ...springSmooth, delay: i * 0.08 },
-  }),
+interface HeroSectionProps {
+  isBlurred?: boolean
+  onClearFocus?: () => void
+  onOpenResume: () => void
+  onOpenContact: () => void
 }
 
-const marqueeVariants: Variants = {
-  animate: {
-    x: [0, -1000],
-    transition: {
-      x: {
-        repeat: Infinity,
-        repeatType: "loop",
-        duration: 15,
-        ease: "linear",
-      },
-    },
-  },
-}
+export default function HeroSection({
+  isBlurred = false,
+  onClearFocus,
+  onOpenResume,
+  onOpenContact,
+}: HeroSectionProps) {
+  const { personal } = portfolioData.en
+  const shouldReduceMotion = useReducedMotion()
+  const stageRef = useRef<HTMLDivElement>(null)
 
+  const mouseX = useMotionValue(0)
+  const mouseY = useMotionValue(0)
 
+  const springConfig = { stiffness: 90, damping: 24, mass: 0.7 }
+  const springX = useSpring(mouseX, springConfig)
+  const springY = useSpring(mouseY, springConfig)
 
-export default function HeroSection() {
-  const { language } = useLanguage()
-  const { personal } = portfolioData[language]
+  // Silky 2D GPU translate parallax depths (no heavy 3D perspective blur)
+  const limeShiftX = useTransform(springX, [-0.5, 0.5], [16, -16])
+  const limeShiftY = useTransform(springY, [-0.5, 0.5], [14, -14])
+  const photoShiftX = useTransform(springX, [-0.5, 0.5], [-10, 10])
+  const photoShiftY = useTransform(springY, [-0.5, 0.5], [-10, 10])
+  const codeShiftX = useTransform(springX, [-0.5, 0.5], [-20, 20])
+  const codeShiftY = useTransform(springY, [-0.5, 0.5], [-16, 16])
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (shouldReduceMotion || !stageRef.current) return
+    const rect = stageRef.current.getBoundingClientRect()
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5)
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5)
+  }
+
+  const handleMouseLeave = () => {
+    mouseX.set(0)
+    mouseY.set(0)
+  }
 
   return (
     <section
       id="hero"
-      className="relative min-h-screen w-full flex flex-col items-center justify-center border-b-2 border-black overflow-hidden"
+      className="relative z-0 overflow-hidden grid grid-cols-1 lg:grid-cols-2 lg:min-h-[calc(100vh-175px)] border-b-[3px] border-black"
       aria-label="Hero section"
     >
-      {/* Background Lavender */}
-      <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 0, background: "var(--color-lavender)" }}>
-        <div className="absolute inset-0 grid-bg opacity-40" />
-      </div>
+      {/* ── LEFT COLUMN: Grid Canvas + Intro + CTAs ── */}
+      <div className="hero-grid-bg px-6 py-6 sm:px-10 sm:py-7 lg:px-12 xl:px-16 lg:py-6 border-b-[3px] lg:border-b-0 lg:border-r-[3px] border-black flex flex-col justify-center">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className={`w-full max-w-xl section-focus-content ${isBlurred ? 'section-focus-blurred' : ''}`}
+        >
+          {/* Purple Greeting Badge */}
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#7B4DFF] text-white -rotate-1 mb-3.5">
+            <span className="font-mono-brutal text-[11px] font-bold uppercase tracking-wider">
+              HEY, I&apos;M {personal.firstName} 👋
+            </span>
+          </div>
 
+          {/* Heavy Neo-Brutalist Display Title */}
+          <h1 className="font-display text-[2rem] sm:text-5xl lg:text-[2.95rem] xl:text-[3.8rem] font-black uppercase leading-[0.94] tracking-tight text-black mb-3.5">
+            FULL-STACK
+            <br />
+            DEVELOPER
+          </h1>
 
-      {/* Decorative Floating Stickers in Background */}
-      <div className="hidden xl:flex items-center gap-2 absolute top-24 right-12 z-0 opacity-70 rotate-3 pointer-events-none select-none">
-        <span className="px-3 py-1 bg-yellow-300 border-2 border-black font-black text-xs uppercase shadow-[3px_3px_0px_#000]" style={{ fontFamily: 'var(--font-mono)' }}>
-          ✦ 2026 EDITION
-        </span>
-      </div>
-      <div className="hidden xl:flex items-center gap-2 absolute top-24 left-12 z-0 opacity-70 -rotate-3 pointer-events-none select-none">
-        <span className="px-3 py-1 bg-white border-2 border-black font-black text-xs uppercase shadow-[3px_3px_0px_#000]" style={{ fontFamily: 'var(--font-mono)' }}>
-          ⚡ BUILD & SCALE
-        </span>
-      </div>
+          {/* Concise Bio */}
+          <p className="font-mono-brutal text-xs sm:text-sm leading-relaxed text-black/85 mb-5 max-w-lg">
+            {personal.shortBio}
+          </p>
 
-      {/* Container Utama */}
-      <div className="w-full max-w-5xl xl:max-w-7xl mx-auto px-6 sm:px-10 md:px-12 pt-20 md:pt-24 lg:pt-28 pb-16 md:pb-20 relative z-10">
-
-        <div className="flex flex-col lg:flex-row items-center lg:items-stretch lg:justify-between gap-10 lg:gap-14 w-full text-center lg:text-left">
-
-          {/* KOLOM KIRI: Headline + Bio */}
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.1 }}
-            className="flex flex-col items-center lg:items-start gap-6 lg:gap-8 w-full lg:w-1/2"
-          >
-            {/* Role Badge */}
-            <motion.div
-              custom={0.5}
-              variants={fadeUp}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 border-2 border-black font-bold text-xs uppercase tracking-wider bg-amber-300"
-              style={{ fontFamily: 'var(--font-mono)', boxShadow: '3px 3px 0px #000' }}
+          {/* Primary Action Buttons */}
+          <div className="flex flex-wrap items-center gap-3.5 mb-5">
+            <a
+              href="#projects"
+              onClick={(e) => {
+                e.preventDefault()
+                onClearFocus?.()
+                smoothScrollToSection('projects', 680)
+                window.history.replaceState(null, '', '#projects')
+              }}
+              className="nb-btn bg-[#B6F336] text-black px-5 py-2.5 text-xs"
             >
-              <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>{personal.tagline}</span>
-            </motion.div>
+              <span>VIEW MY WORK</span>
+              <ArrowUpRight size={15} strokeWidth={2.5} />
+            </a>
 
-            <h1
-              className="text-4xl sm:text-6xl md:text-7xl lg:text-6xl xl:text-7xl font-black uppercase leading-[0.95] tracking-tight w-full"
-              style={{ fontFamily: "var(--font-display)", color: "var(--color-charcoal)" }}
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="nb-btn bg-white text-black px-5 py-2.5 text-xs"
             >
-              <motion.div custom={1} variants={fadeUp}>AGIEL</motion.div>
-              <motion.div custom={2} variants={fadeUp}>
-                <span style={{ color: 'var(--color-orange)', textShadow: '4px 4px 0px #000' }}>
-                  NAWAWI
-                </span>
-              </motion.div>
-            </h1>
+              <span>DOWNLOAD RESUME</span>
+              <ArrowDown size={15} strokeWidth={2.5} />
+            </button>
+          </div>
 
-            <motion.div custom={3} variants={fadeUp} className="w-full">
-              <div
-                className="border-2 border-black bg-white p-6 md:p-7 relative flex flex-col justify-center text-left"
-                style={{ boxShadow: '8px 8px 0px #000' }}
-              >
-                {/* Corner accent */}
-                <motion.div custom={4} variants={fadeUp} className="absolute -top-3 -right-3 size-7 flex items-center justify-center font-black text-sm bg-yellow-400 border-2 border-black">
-                  !
-                </motion.div>
-                
-                <motion.h3
-                  custom={5} variants={fadeUp}
-                  className="text-lg md:text-xl font-black mb-2 uppercase shrink-0"
-                  style={{ fontFamily: 'var(--font-display)', color: 'var(--color-charcoal)' }}
-                >
-                  {language === 'en' ? 'HELLO WORLD' : 'HALO DUNIA'}
-                </motion.h3>
-                <motion.div custom={6} variants={fadeUp} className="w-10 h-1 bg-black mb-3 shrink-0" />
-                
-                <motion.p custom={7} variants={fadeUp} className="text-sm md:text-base leading-relaxed opacity-90" style={{ fontFamily: "var(--font-body)", color: "var(--color-charcoal)" }}>
-                  {personal.shortBio}
-                </motion.p>
-              </div>
-            </motion.div>
-          </motion.div>
+          {/* Connect With Me Row */}
+          <div>
+            <p className="font-mono-brutal text-[10px] font-bold uppercase tracking-widest text-black/75 mb-2.5">
+              CONNECT WITH ME
+            </p>
+            <SocialButtonsRow onEmailClick={onOpenContact} />
+          </div>
+        </motion.div>
+      </div>
 
-          {/* KOLOM KANAN: Terminal Dev Console */}
-          <motion.div
-            custom={4}
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.1 }}
-            className="w-full lg:w-1/2 flex flex-col border-2 border-black overflow-hidden justify-between"
-            style={{ background: "#0F172A", boxShadow: "10px 10px 0px #000" }}
+      {/* ── RIGHT COLUMN: Hot Pink Backdrop + GPU Smooth Parallax Portrait ── */}
+      <div
+        ref={stageRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className="pink-dot-bg flex relative overflow-hidden"
+      >
+        <div
+          className={`relative flex-1 px-5 py-8 sm:px-10 sm:py-16 md:py-14 lg:px-8 lg:py-14 xl:px-10 xl:py-5 flex items-center justify-center section-focus-content ${
+            isBlurred ? 'section-focus-blurred' : ''
+          }`}
+        >
+        {/* Top-Left Floating Status Sticker */}
+        <motion.div
+          style={shouldReduceMotion ? undefined : { x: codeShiftX, y: codeShiftY, willChange: 'transform' }}
+          className="hidden sm:block absolute top-3.5 left-4 lg:top-4 lg:left-4 xl:top-6 xl:left-6 z-20 pointer-events-none select-none"
+        >
+          <div
+            className={`inline-flex items-center gap-2 px-3 py-1.5 bg-white border-2 border-black shadow-[4px_4px_0px_#000] ${shouldReduceMotion ? '-rotate-2' : 'anim-float-sticker-a'
+              }`}
           >
-            {/* Terminal Top Bar */}
-            <div className="w-full h-10 border-b-2 flex items-center px-4 gap-2 shrink-0" style={{ background: "#1E293B", borderColor: "#0F172A" }}>
-              <div className="size-3.5 rounded-full border border-black bg-red-500"></div>
-              <div className="size-3.5 rounded-full border border-black bg-yellow-500"></div>
-              <div className="size-3.5 rounded-full border border-black bg-green-500"></div>
-              <span className="ml-2 text-xs opacity-80" style={{ fontFamily: 'var(--font-mono)', color: 'white' }}>
-                ~/agiel.dev/console
+            <span className="size-2.5 rounded-full bg-[#B6F336] border border-black animate-pulse" />
+            <span className="font-mono-brutal text-[10px] font-bold uppercase tracking-wider text-black">
+              OPEN TO WORK
+            </span>
+          </div>
+        </motion.div>
+
+        {/* Top-Right Floating Location / Edition Pill */}
+        <motion.div
+          style={shouldReduceMotion ? undefined : { x: limeShiftX, y: limeShiftY, willChange: 'transform' }}
+          className="hidden sm:block absolute top-3.5 right-4 lg:top-4 lg:right-4 xl:top-6 xl:right-6 z-20 pointer-events-none select-none"
+        >
+          <div
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FDE047] border-2 border-black shadow-[4px_4px_0px_#000] ${shouldReduceMotion ? 'rotate-2' : 'anim-float-sticker-b'
+              }`}
+          >
+            <span className="font-mono-brutal text-[10px] font-bold uppercase tracking-wider text-black">
+              ⚡ BATAM • ID
+            </span>
+          </div>
+        </motion.div>
+
+        {/* Bottom-Left Floating Stack Chip + Geometric Accent */}
+        <motion.div
+          style={shouldReduceMotion ? undefined : { x: photoShiftX, y: photoShiftY, willChange: 'transform' }}
+          className="hidden sm:flex flex-row md:flex-col items-start gap-2.5 absolute bottom-3.5 left-4 lg:bottom-4 lg:left-4 xl:bottom-6 xl:left-6 z-20 pointer-events-none select-none"
+        >
+          <div
+            className={`px-3 py-1.5 bg-[#B6F336] border-2 border-black shadow-[4px_4px_0px_#000] ${shouldReduceMotion ? '-rotate-2' : 'anim-float-sticker-b'
+              }`}
+          >
+            <span className="font-mono-brutal text-[10px] font-bold uppercase tracking-wider text-black">
+              &lt;/&gt; LARAVEL + NEXT.JS
+            </span>
+          </div>
+          <div
+            className={`hidden md:block lg:hidden xl:block px-2.5 py-1 bg-[#7B4DFF] text-white border-2 border-black shadow-[3px_3px_0px_#000] ${shouldReduceMotion ? 'rotate-1' : 'anim-float-sticker-a'
+              }`}
+          >
+            <span className="font-mono-brutal text-[10px] font-bold uppercase tracking-wider">
+              5+ PROJECTS BUILT
+            </span>
+          </div>
+        </motion.div>
+
+        {/* Middle-Right Floating Mini Window & Geometric Accent */}
+        <motion.div
+          style={shouldReduceMotion ? undefined : { x: codeShiftX, y: codeShiftY, willChange: 'transform' }}
+          className="hidden md:flex lg:hidden xl:flex flex-col items-end gap-3 absolute top-[44%] -translate-y-1/2 right-4 lg:right-5 xl:right-6 z-20 pointer-events-none select-none"
+        >
+          {/* Compact Mini Terminal Card on xl+ screens */}
+          <div
+            className={`hidden xl:block w-[124px] bg-white border-2 border-black shadow-[4px_4px_0px_#000] overflow-hidden ${shouldReduceMotion ? 'rotate-1' : 'anim-float-sticker-a'
+              }`}
+          >
+            <div className="px-2 py-1 bg-[#B6F336] border-b-2 border-black flex items-center justify-between">
+              <span className="font-mono-brutal text-[9px] font-bold uppercase text-black">
+                STACK.TS
               </span>
-              <div className="ml-auto flex items-center gap-2">
-                <span className="size-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span className="text-[10px] font-bold text-emerald-400" style={{ fontFamily: 'var(--font-mono)' }}>
-                  ONLINE
-                </span>
-              </div>
+              <span className="size-1.5 rounded-full bg-black" />
             </div>
+            <div className="p-2 font-mono-brutal text-[9px] font-bold leading-snug text-black space-y-0.5">
+              <div>• Laravel 13</div>
+              <div>• Next.js</div>
+              <div>• Express</div>
+              <div>• MySQL</div>
+            </div>
+          </div>
 
-            {/* Terminal Content */}
-            <div className="flex flex-col justify-between p-5 md:p-6 gap-4 text-left grow font-mono text-xs md:text-sm">
-              
-              {/* CLI Command & Spec Block */}
-              <div className="space-y-2.5">
-                <div className="flex items-center gap-2 text-xs text-slate-400">
-                  <span className="text-cyan-400 font-bold">agiel@dev</span>
-                  <span className="text-slate-500">:</span>
-                  <span className="text-amber-400 font-bold">~</span>
-                  <span className="text-slate-500">$</span>
-                  <span className="text-white font-medium">cat dev-spec.json</span>
-                </div>
+          {/* Floating Purple Lightning Sticker (visible sm+ through xl+) */}
+          <div
+            className={`size-9 bg-[#7B4DFF] border-2 border-black shadow-[3px_3px_0px_#000] flex items-center justify-center ${shouldReduceMotion ? '-rotate-3' : 'anim-float-sticker-b'
+              }`}
+            aria-hidden="true"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FDE047" stroke="#000000" strokeWidth="2">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+          </div>
+        </motion.div>
 
-                <div className="bg-slate-900/90 border border-slate-700/80 p-3 rounded-sm space-y-2 text-xs leading-relaxed">
-                  <div className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="text-cyan-300 font-bold">"specialization":</span>
-                    <span className="text-amber-300">
-                      {language === 'en' ? '"Full-Stack Web Architecture"' : '"Arsitektur Web Full-Stack"'}
-                    </span>
-                  </div>
+        {/* Middle-Left Balancing Geometric Accent */}
+        <motion.div
+          style={shouldReduceMotion ? undefined : { x: photoShiftX, y: photoShiftY, willChange: 'transform' }}
+          className="hidden xl:flex flex-col items-start gap-3 absolute top-[45%] -translate-y-1/2 left-6 z-20 pointer-events-none select-none"
+          aria-hidden="true"
+        >
+          <div
+            className={`size-10 bg-white border-2 border-black shadow-[3px_3px_0px_#000] flex items-center justify-center ${shouldReduceMotion ? 'rotate-3' : 'anim-float-sticker-b'
+              }`}
+          >
+            <span className="font-mono-brutal text-xs font-extrabold text-[#7B4DFF]">
+              &#123;&#125;
+            </span>
+          </div>
+          <div
+            className={`size-4 bg-[#FDE047] border-2 border-black rotate-45 ml-3 ${shouldReduceMotion ? '' : 'anim-float-sticker-a'
+              }`}
+          />
+        </motion.div>
 
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
-                    <span className="text-cyan-300 font-bold">"core_stack":</span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {['Laravel', 'Next.js', 'Django', 'Tailwind', 'MySQL'].map(tech => (
-                        <span
-                          key={tech}
-                          className="px-2 py-0.5 text-[11px] font-bold bg-slate-800 text-sky-300 border border-slate-700 rounded-sm hover:border-sky-400 hover:text-white transition-colors"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+        {/* Bottom-Right Spinning Neo-Brutalist Badge */}
+        <motion.div
+          style={shouldReduceMotion ? undefined : { x: limeShiftX, y: limeShiftY, willChange: 'transform' }}
+          className="hidden md:block lg:hidden xl:block absolute bottom-5 right-5 lg:bottom-6 lg:right-6 z-10 pointer-events-none select-none"
+          aria-hidden="true"
+        >
+          <div className={shouldReduceMotion ? '' : 'anim-spin-star'}>
+            <svg width="46" height="46" viewBox="0 0 60 60" fill="none">
+              <polygon
+                points="30,2 37,19 56,12 45,28 58,39 40,41 44,58 30,46 16,58 20,41 2,39 15,28 4,12 23,19"
+                fill="#FFFFFF"
+                stroke="#000000"
+                strokeWidth="3"
+              />
+            </svg>
+          </div>
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95, y: 14 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.15 }}
+          transition={{ duration: 0.45, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+          className="relative w-full max-w-[350px] sm:max-w-[400px] md:max-w-[430px] lg:max-w-[390px] xl:max-w-[450px] pb-2 pt-2"
+        >
+          {/* Smooth Spinning Neo-Brutalist Starburst Sticker */}
+          <div
+            className={`hidden sm:block absolute -top-2 -left-2 z-30 pointer-events-none select-none ${shouldReduceMotion ? '' : 'anim-spin-star'
+              }`}
+            aria-hidden="true"
+          >
+            <svg width="42" height="42" viewBox="0 0 60 60" fill="none">
+              <polygon
+                points="30,2 37,19 56,12 45,28 58,39 40,41 44,58 30,46 16,58 20,41 2,39 15,28 4,12 23,19"
+                fill="#FDE047"
+                stroke="#000000"
+                strokeWidth="3"
+              />
+            </svg>
+          </div>
 
-                  <div className="flex flex-wrap items-baseline gap-x-2">
-                    <span className="text-cyan-300 font-bold">"focus":</span>
-                    <span className="text-emerald-300">
-                      {language === 'en' ? '"Scalable APIs & Clean Interactive UI"' : '"API Skalabel & UI Responsif Interaktif"'}
-                    </span>
-                  </div>
-                </div>
+          {/* Photo Wrapper positioned slightly left so lime offset & code card align like reference */}
+          <div className="relative w-[205px] sm:w-[235px] md:w-[250px] lg:w-[230px] xl:w-[280px] h-[245px] sm:h-[275px] md:h-[290px] lg:h-[268px] xl:h-[315px] ml-1 sm:ml-4 group">
+            {/* Offset Lime Square Behind Portrait (Top-Right): Mouse Parallax + GPU Float */}
+            <motion.div
+              style={
+                shouldReduceMotion
+                  ? undefined
+                  : { x: limeShiftX, y: limeShiftY, willChange: 'transform' }
+              }
+              className="absolute -top-3.5 -right-3.5 w-full h-full"
+              aria-hidden="true"
+            >
+              <div
+                className={`w-full h-full bg-[#B6F336] border-[3px] border-black ${shouldReduceMotion ? '' : 'anim-float-lime'
+                  }`}
+              />
+            </motion.div>
+
+            {/* Portrait Image Frame: Mouse Parallax + GPU Float */}
+            <motion.div
+              style={
+                shouldReduceMotion
+                  ? undefined
+                  : { x: photoShiftX, y: photoShiftY, willChange: 'transform' }
+              }
+              className="relative z-10 w-full h-full"
+            >
+              <div
+                className={`w-full h-full border-[3px] border-black bg-[#F3F3EE] shadow-[5px_5px_0px_#000] overflow-hidden transition-transform duration-300 ease-out group-hover:scale-[1.03] ${shouldReduceMotion ? '' : 'anim-float-photo'
+                  }`}
+              >
+                <img
+                  src="/foto.jpg"
+                  alt="Agiel Nawawi portrait"
+                  className="w-full h-full object-cover object-[50%_54%] scale-105 transition-transform duration-500 ease-out group-hover:scale-110"
+                />
               </div>
+            </motion.div>
+          </div>
 
-              {/* 3 Mini Stat Cards */}
-              <div className="grid grid-cols-3 gap-2">
-                <div className="bg-slate-900/80 border border-slate-700 p-2 text-center transition-transform hover:-translate-y-0.5">
-                  <div className="text-base font-black text-amber-400" style={{ fontFamily: 'var(--font-display)' }}>10+</div>
-                  <div className="text-[10px] text-slate-300 font-bold uppercase tracking-wider">{language === 'en' ? 'Projects' : 'Proyek'}</div>
-                </div>
-                <div className="bg-slate-900/80 border border-slate-700 p-2 text-center transition-transform hover:-translate-y-0.5">
-                  <div className="text-base font-black text-cyan-400" style={{ fontFamily: 'var(--font-display)' }}>100%</div>
-                  <div className="text-[10px] text-slate-300 font-bold uppercase tracking-wider">{language === 'en' ? 'Commitment' : 'Komitmen'}</div>
-                </div>
-                <div className="bg-slate-900/80 border border-slate-700 p-2 text-center transition-transform hover:-translate-y-0.5">
-                  <div className="text-base font-black text-emerald-400" style={{ fontFamily: 'var(--font-display)' }}>End-to-End</div>
-                  <div className="text-[10px] text-slate-300 font-bold uppercase tracking-wider">{language === 'en' ? 'Workflow' : 'Alur Kerja'}</div>
-                </div>
-              </div>
-
-              {/* CTA Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-center gap-3 pt-1 w-full">
-                <motion.a
-                  custom={9}
-                  variants={fadeUp}
-                  href="#projects"
-                  className="sticker-btn text-xs md:text-sm px-5 py-3 flex items-center justify-center gap-2 font-bold w-full sm:w-1/2"
-                  style={{ background: "#7DD3FC", color: "#0F172A", border: "2px solid #7DD3FC" }}
-                  id="hero-cta-projects"
-                >
-                  {language === 'en' ? 'VIEW PROJECTS' : 'LIHAT PROYEK'} <ArrowRight size={16} />
-                </motion.a>
-                <motion.a
-                  custom={10}
-                  variants={fadeUp}
-                  href="#contact"
-                  className="sticker-btn text-xs md:text-sm px-5 py-3 flex items-center justify-center gap-2 font-bold w-full sm:w-1/2"
-                  style={{ background: "transparent", color: "white", border: "2px solid white" }}
-                  id="hero-cta-contact"
-                >
-                  {language === 'en' ? 'CONTACT ME' : 'HUBUNGI SAYA'} <Mail size={16} />
-                </motion.a>
-              </div>
-
+          {/* Overlapping Purple Code Snippet Card: Mouse Parallax + GPU Float */}
+          <motion.div
+            style={
+              shouldReduceMotion
+                ? undefined
+                : { x: codeShiftX, y: codeShiftY, willChange: 'transform' }
+            }
+            className="relative z-20 -mt-14 sm:-mt-16 xl:-mt-20 ml-auto w-[92%] sm:w-[310px] md:w-[330px] lg:w-[300px] xl:w-[345px]"
+          >
+            <div
+              className={`w-full bg-[#7B4DFF] border-[3px] border-black shadow-[5px_5px_0px_#000] p-3.5 sm:p-4 text-white transition-transform duration-300 ease-out hover:scale-[1.02] ${shouldReduceMotion ? '' : 'anim-float-code'
+                }`}
+            >
+              <pre className="font-mono-brutal text-[11px] sm:text-xs leading-relaxed overflow-x-auto">
+                <code>
+                  <span className="text-white/90">&gt; const developer = &#123;</span>
+                  {'\n'}
+                  <span className="text-white/90">  code: </span>
+                  <span className="text-[#FDE047]">&apos;Next.js &amp; Laravel&apos;</span>,
+                  {'\n'}
+                  <span className="text-white/90">  backend: </span>
+                  <span className="text-[#B6F336]">&apos;Express &amp; Django&apos;</span>,
+                  {'\n'}
+                  <span className="text-white/90">  db: </span>
+                  <span className="text-[#FF7EA5]">&apos;MySQL&apos;</span>,
+                  {'\n'}
+                  <span className="text-white/90">  passion: </span>
+                  <span className="text-[#FDE047]">&apos;Solving problems&apos;</span>
+                  {'\n'}
+                  <span className="text-white/90">&#125;</span>
+                  <span
+                    className={`inline-block w-2 h-3.5 ml-1 align-middle bg-[#B6F336] ${shouldReduceMotion ? '' : 'animate-pulse'
+                      }`}
+                    aria-hidden="true"
+                  />
+                </code>
+              </pre>
             </div>
           </motion.div>
-
+        </motion.div>
         </div>
       </div>
 
-      {/* Scrolling Marquee Banner at Bottom */}
-      <div className="absolute bottom-0 left-0 w-full overflow-hidden border-t-2 border-black flex items-center h-12 sm:h-14 md:h-16 z-20" style={{ background: "var(--color-charcoal)" }}>
-        <motion.div
-          className="flex whitespace-nowrap items-center text-white font-black text-xs sm:text-sm md:text-base tracking-widest uppercase"
-          variants={marqueeVariants}
-          animate="animate"
-          style={{ fontFamily: "var(--font-mono)" }}
-        >
-          {Array(8).fill(
-            language === 'en'
-              ? " ✦ FULL-STACK WEB DEVELOPMENT ✦ SCALABLE BACKEND ARCHITECTURE ✦ RESPONSIVE UI/UX ✦ CREATIVE PROBLEM SOLVING "
-              : " ✦ PENGEMBANGAN WEB FULL-STACK ✦ ARSITEKTUR BACKEND SKALABEL ✦ UI/UX RESPONSIF ✦ SOLUSI KREATIF "
-          ).map((text, i) => (
-            <span key={i} className="mx-4">{text}</span>
-          ))}
-        </motion.div>
-      </div>
+      {/* Softening Veil when Another Section is Focused */}
+      <SectionFocusVeil
+        active={isBlurred}
+        onClear={onClearFocus}
+        zIndexClass="z-30"
+        label="Restore focus to Hero section"
+      />
     </section>
   )
 }
