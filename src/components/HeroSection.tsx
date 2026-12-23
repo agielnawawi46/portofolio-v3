@@ -53,7 +53,7 @@ export default function HeroSection({
   return (
     <section
       id="hero"
-      className="relative z-0 overflow-hidden grid grid-cols-1 md:grid-cols-2 md:min-h-[calc(100vh-230px)] lg:min-h-[calc(100vh-175px)] border-b-[3px] border-black"
+      className="relative z-0 overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[calc(100vh-54px)] sm:min-h-[calc(100vh-62px)] lg:min-h-[calc(100vh-175px)] border-b-[3px] border-black"
       aria-label="Hero section"
     >
       {/* ── LEFT COLUMN: Grid Canvas + Intro + CTAs ── */}
@@ -128,21 +128,21 @@ export default function HeroSection({
         className="pink-dot-bg flex relative overflow-hidden"
       >
         <div
-          className={`relative flex-1 px-4 py-3.5 sm:px-8 sm:py-5 md:px-5 md:py-5 lg:px-8 lg:py-12 xl:px-10 xl:py-5 flex items-center justify-center section-focus-content ${
+          className={`relative flex-1 px-3 py-10 sm:px-8 sm:py-11 md:px-4 md:py-11 lg:px-8 lg:py-12 xl:px-10 xl:py-5 flex items-center justify-center section-focus-content ${
             isBlurred ? 'section-focus-blurred' : ''
           }`}
         >
         {/* Top-Left Floating Status Sticker */}
         <motion.div
           style={shouldReduceMotion ? undefined : { x: codeShiftX, y: codeShiftY, willChange: 'transform' }}
-          className="hidden sm:block md:hidden lg:block absolute top-3.5 left-4 lg:top-4 lg:left-4 xl:top-6 xl:left-6 z-20 pointer-events-none select-none"
+          className="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-4 xl:top-6 xl:left-6 z-20 pointer-events-none select-none"
         >
           <div
-            className={`inline-flex items-center gap-2 px-3 py-1.5 bg-white border-2 border-black shadow-[4px_4px_0px_#000] ${shouldReduceMotion ? '-rotate-2' : 'anim-float-sticker-a'
+            className={`inline-flex items-center gap-1.5 sm:gap-2 px-2 py-0.5 sm:px-2.5 sm:py-1 xl:px-3 xl:py-1.5 bg-white border-2 border-black shadow-[3px_3px_0px_#000] xl:shadow-[4px_4px_0px_#000] ${shouldReduceMotion ? '-rotate-2' : 'anim-float-sticker-a'
               }`}
           >
-            <span className="size-2.5 rounded-full bg-[#B6F336] border border-black animate-pulse" />
-            <span className="font-mono-brutal text-[10px] font-bold uppercase tracking-wider text-black">
+            <span className="size-1.5 sm:size-2 xl:size-2.5 rounded-full bg-[#B6F336] border border-black animate-pulse" />
+            <span className="font-mono-brutal text-[8px] sm:text-[9px] xl:text-[10px] font-bold uppercase tracking-wider text-black">
               OPEN TO WORK
             </span>
           </div>
@@ -151,13 +151,13 @@ export default function HeroSection({
         {/* Top-Right Floating Location / Edition Pill */}
         <motion.div
           style={shouldReduceMotion ? undefined : { x: limeShiftX, y: limeShiftY, willChange: 'transform' }}
-          className="hidden sm:block md:hidden lg:block absolute top-3.5 right-4 lg:top-4 lg:right-4 xl:top-6 xl:right-6 z-20 pointer-events-none select-none"
+          className="absolute top-2.5 right-2.5 sm:top-3.5 sm:right-4 xl:top-6 xl:right-6 z-20 pointer-events-none select-none"
         >
           <div
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FDE047] border-2 border-black shadow-[4px_4px_0px_#000] ${shouldReduceMotion ? 'rotate-2' : 'anim-float-sticker-b'
+            className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 xl:px-3 xl:py-1.5 bg-[#FDE047] border-2 border-black shadow-[3px_3px_0px_#000] xl:shadow-[4px_4px_0px_#000] ${shouldReduceMotion ? 'rotate-2' : 'anim-float-sticker-b'
               }`}
           >
-            <span className="font-mono-brutal text-[10px] font-bold uppercase tracking-wider text-black">
+            <span className="font-mono-brutal text-[8px] sm:text-[9px] xl:text-[10px] font-bold uppercase tracking-wider text-black">
               ⚡ BATAM • ID
             </span>
           </div>
@@ -166,21 +166,21 @@ export default function HeroSection({
         {/* Bottom-Left Floating Stack Chip + Geometric Accent */}
         <motion.div
           style={shouldReduceMotion ? undefined : { x: photoShiftX, y: photoShiftY, willChange: 'transform' }}
-          className="hidden sm:flex md:hidden lg:flex flex-row md:flex-col items-start gap-2.5 absolute bottom-3.5 left-4 lg:bottom-4 lg:left-4 xl:bottom-6 xl:left-6 z-20 pointer-events-none select-none"
+          className="flex flex-row sm:flex-col items-start gap-1.5 xl:gap-2.5 absolute bottom-2.5 left-2.5 sm:bottom-3.5 sm:left-4 xl:bottom-6 xl:left-6 z-20 pointer-events-none select-none"
         >
           <div
-            className={`px-3 py-1.5 bg-[#B6F336] border-2 border-black shadow-[4px_4px_0px_#000] ${shouldReduceMotion ? '-rotate-2' : 'anim-float-sticker-b'
+            className={`px-2 py-0.5 sm:px-2.5 sm:py-1 xl:px-3 xl:py-1.5 bg-[#B6F336] border-2 border-black shadow-[3px_3px_0px_#000] xl:shadow-[4px_4px_0px_#000] ${shouldReduceMotion ? '-rotate-2' : 'anim-float-sticker-b'
               }`}
           >
-            <span className="font-mono-brutal text-[10px] font-bold uppercase tracking-wider text-black">
+            <span className="font-mono-brutal text-[8px] sm:text-[9px] xl:text-[10px] font-bold uppercase tracking-wider text-black">
               &lt;/&gt; LARAVEL + NEXT.JS
             </span>
           </div>
           <div
-            className={`hidden xl:block px-2.5 py-1 bg-[#7B4DFF] text-white border-2 border-black shadow-[3px_3px_0px_#000] ${shouldReduceMotion ? 'rotate-1' : 'anim-float-sticker-a'
+            className={`px-2 py-0.5 sm:px-2.5 sm:py-1 bg-[#7B4DFF] text-white border-2 border-black shadow-[2px_2px_0px_#000] xl:shadow-[3px_3px_0px_#000] ${shouldReduceMotion ? 'rotate-1' : 'anim-float-sticker-a'
               }`}
           >
-            <span className="font-mono-brutal text-[10px] font-bold uppercase tracking-wider">
+            <span className="font-mono-brutal text-[8px] sm:text-[9px] xl:text-[10px] font-bold uppercase tracking-wider">
               5+ PROJECTS BUILT
             </span>
           </div>
@@ -189,20 +189,20 @@ export default function HeroSection({
         {/* Middle-Right Floating Mini Window & Geometric Accent */}
         <motion.div
           style={shouldReduceMotion ? undefined : { x: codeShiftX, y: codeShiftY, willChange: 'transform' }}
-          className="hidden xl:flex flex-col items-end gap-3 absolute top-[44%] -translate-y-1/2 right-6 z-20 pointer-events-none select-none"
+          className="flex flex-col items-end gap-1.5 sm:gap-2 xl:gap-3 absolute top-[32%] sm:top-[36%] xl:top-[44%] -translate-y-1/2 right-2.5 sm:right-4 xl:right-6 z-20 pointer-events-none select-none"
         >
-          {/* Compact Mini Terminal Card on xl+ screens */}
+          {/* Compact Mini Terminal Card */}
           <div
-            className={`hidden xl:block w-[124px] bg-white border-2 border-black shadow-[4px_4px_0px_#000] overflow-hidden ${shouldReduceMotion ? 'rotate-1' : 'anim-float-sticker-a'
+            className={`w-[78px] sm:w-[94px] xl:w-[124px] bg-white border-2 border-black shadow-[3px_3px_0px_#000] xl:shadow-[4px_4px_0px_#000] overflow-hidden ${shouldReduceMotion ? 'rotate-1' : 'anim-float-sticker-a'
               }`}
           >
-            <div className="px-2 py-1 bg-[#B6F336] border-b-2 border-black flex items-center justify-between">
-              <span className="font-mono-brutal text-[9px] font-bold uppercase text-black">
+            <div className="px-1.5 py-0.5 xl:px-2 xl:py-1 bg-[#B6F336] border-b-2 border-black flex items-center justify-between">
+              <span className="font-mono-brutal text-[7px] sm:text-[8px] xl:text-[9px] font-bold uppercase text-black">
                 STACK.TS
               </span>
-              <span className="size-1.5 rounded-full bg-black" />
+              <span className="size-1 xl:size-1.5 rounded-full bg-black" />
             </div>
-            <div className="p-2 font-mono-brutal text-[9px] font-bold leading-snug text-black space-y-0.5">
+            <div className="p-1.5 xl:p-2 font-mono-brutal text-[7px] sm:text-[8px] xl:text-[9px] font-bold leading-tight xl:leading-snug text-black space-y-0.5">
               <div>• Laravel 13</div>
               <div>• Next.js</div>
               <div>• Express</div>
@@ -210,13 +210,13 @@ export default function HeroSection({
             </div>
           </div>
 
-          {/* Floating Purple Lightning Sticker (visible sm+ through xl+) */}
+          {/* Floating Purple Lightning Sticker */}
           <div
-            className={`size-9 bg-[#7B4DFF] border-2 border-black shadow-[3px_3px_0px_#000] flex items-center justify-center ${shouldReduceMotion ? '-rotate-3' : 'anim-float-sticker-b'
+            className={`size-6 sm:size-7 xl:size-9 bg-[#7B4DFF] border-2 border-black shadow-[2px_2px_0px_#000] xl:shadow-[3px_3px_0px_#000] flex items-center justify-center ${shouldReduceMotion ? '-rotate-3' : 'anim-float-sticker-b'
               }`}
             aria-hidden="true"
           >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#FDE047" stroke="#000000" strokeWidth="2">
+            <svg className="size-3 sm:size-3.5 xl:size-4" viewBox="0 0 24 24" fill="#FDE047" stroke="#000000" strokeWidth="2">
               <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
             </svg>
           </div>
@@ -225,19 +225,19 @@ export default function HeroSection({
         {/* Middle-Left Balancing Geometric Accent */}
         <motion.div
           style={shouldReduceMotion ? undefined : { x: photoShiftX, y: photoShiftY, willChange: 'transform' }}
-          className="hidden xl:flex flex-col items-start gap-3 absolute top-[45%] -translate-y-1/2 left-6 z-20 pointer-events-none select-none"
+          className="flex flex-col items-start gap-1.5 sm:gap-2 xl:gap-3 absolute top-[34%] sm:top-[38%] xl:top-[45%] -translate-y-1/2 left-2.5 sm:left-4 xl:left-6 z-20 pointer-events-none select-none"
           aria-hidden="true"
         >
           <div
-            className={`size-10 bg-white border-2 border-black shadow-[3px_3px_0px_#000] flex items-center justify-center ${shouldReduceMotion ? 'rotate-3' : 'anim-float-sticker-b'
+            className={`size-7 sm:size-8 xl:size-10 bg-white border-2 border-black shadow-[2px_2px_0px_#000] xl:shadow-[3px_3px_0px_#000] flex items-center justify-center ${shouldReduceMotion ? 'rotate-3' : 'anim-float-sticker-b'
               }`}
           >
-            <span className="font-mono-brutal text-xs font-extrabold text-[#7B4DFF]">
+            <span className="font-mono-brutal text-[10px] sm:text-[11px] xl:text-xs font-extrabold text-[#7B4DFF]">
               &#123;&#125;
             </span>
           </div>
           <div
-            className={`size-4 bg-[#FDE047] border-2 border-black rotate-45 ml-3 ${shouldReduceMotion ? '' : 'anim-float-sticker-a'
+            className={`size-2.5 sm:size-3 xl:size-4 bg-[#FDE047] border-2 border-black rotate-45 ml-2 xl:ml-3 ${shouldReduceMotion ? '' : 'anim-float-sticker-a'
               }`}
           />
         </motion.div>
@@ -245,11 +245,11 @@ export default function HeroSection({
         {/* Bottom-Right Spinning Neo-Brutalist Badge */}
         <motion.div
           style={shouldReduceMotion ? undefined : { x: limeShiftX, y: limeShiftY, willChange: 'transform' }}
-          className="hidden sm:block md:hidden xl:block absolute bottom-3.5 right-4 xl:bottom-6 xl:right-6 z-10 pointer-events-none select-none"
+          className="absolute bottom-2.5 right-2.5 sm:bottom-3.5 sm:right-4 xl:bottom-6 xl:right-6 z-10 pointer-events-none select-none"
           aria-hidden="true"
         >
           <div className={shouldReduceMotion ? '' : 'anim-spin-star'}>
-            <svg width="46" height="46" viewBox="0 0 60 60" fill="none">
+            <svg className="size-7 sm:size-9 xl:size-[46px]" viewBox="0 0 60 60" fill="none">
               <polygon
                 points="30,2 37,19 56,12 45,28 58,39 40,41 44,58 30,46 16,58 20,41 2,39 15,28 4,12 23,19"
                 fill="#FFFFFF"
@@ -264,15 +264,15 @@ export default function HeroSection({
           whileInView={{ opacity: 1, scale: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.45, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full max-w-[315px] sm:max-w-[360px] md:max-w-[330px] lg:max-w-[380px] xl:max-w-[450px] py-1 sm:py-2"
+          className="relative w-full max-w-[275px] sm:max-w-[330px] md:max-w-[295px] lg:max-w-[360px] xl:max-w-[450px] py-1 sm:py-2"
         >
           {/* Smooth Spinning Neo-Brutalist Starburst Sticker */}
           <div
-            className={`hidden sm:block absolute -top-2 -left-2 z-30 pointer-events-none select-none ${shouldReduceMotion ? '' : 'anim-spin-star'
+            className={`absolute -top-2 -left-1.5 sm:-top-2 sm:-left-2 z-30 pointer-events-none select-none ${shouldReduceMotion ? '' : 'anim-spin-star'
               }`}
             aria-hidden="true"
           >
-            <svg width="42" height="42" viewBox="0 0 60 60" fill="none">
+            <svg className="size-7 sm:size-9 xl:size-[42px]" viewBox="0 0 60 60" fill="none">
               <polygon
                 points="30,2 37,19 56,12 45,28 58,39 40,41 44,58 30,46 16,58 20,41 2,39 15,28 4,12 23,19"
                 fill="#FDE047"
@@ -283,7 +283,7 @@ export default function HeroSection({
           </div>
 
           {/* Photo Wrapper positioned slightly left so lime offset & code card align like reference */}
-          <div className="relative w-[142px] sm:w-[175px] md:w-[190px] lg:w-[225px] xl:w-[280px] h-[168px] sm:h-[205px] md:h-[222px] lg:h-[260px] xl:h-[315px] ml-1 sm:ml-3 xl:ml-4 group">
+          <div className="relative w-[134px] sm:w-[165px] md:w-[156px] lg:w-[215px] xl:w-[280px] h-[158px] sm:h-[195px] md:h-[184px] lg:h-[250px] xl:h-[315px] ml-2 sm:ml-3 xl:ml-4 group">
             {/* Offset Lime Square Behind Portrait (Top-Right): Mouse Parallax + GPU Float */}
             <motion.div
               style={
