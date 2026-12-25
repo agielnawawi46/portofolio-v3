@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Zap } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { smoothScrollToSection } from '../utils/smoothScroll'
 import { SocialButtonsRow } from './SocialIcons'
@@ -73,11 +73,11 @@ export default function HeroSection({
   return (
     <section
       id="hero"
-      className="relative z-0 overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[calc(100vh-54px)] sm:min-h-[calc(100vh-62px)] border-b-[3px] border-black"
+      className="relative z-0 overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[calc(100dvh-51px)] sm:min-h-[calc(100dvh-59px)] border-b-[3px] border-black"
       aria-label="Hero section"
     >
       {/* ── LEFT COLUMN: Grid Canvas + Intro + CTAs ── */}
-      <div className="hero-grid-bg px-5 py-3.5 sm:px-8 sm:py-5 md:px-6 md:py-5 lg:px-7 lg:py-8 xl:px-8 xl:py-8 2xl:px-10 border-b-[3px] md:border-b-0 md:border-r-[3px] border-black flex flex-col justify-center">
+      <div className="hero-grid-bg px-4 py-2.5 sm:px-7 sm:py-4 md:px-6 md:py-5 lg:px-7 lg:py-6 xl:px-8 xl:py-7 2xl:px-10 border-b-[3px] md:border-b-0 md:border-r-[3px] border-black flex flex-col justify-center">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -86,26 +86,26 @@ export default function HeroSection({
           className={`w-full max-w-none section-focus-content ${isBlurred ? 'section-focus-blurred' : ''}`}
         >
           {/* Purple Greeting Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-0.5 sm:px-3.5 sm:py-1 lg:px-4 lg:py-1.5 xl:px-5 xl:py-2 bg-[#7B4DFF] text-white -rotate-1 mb-2.5 sm:mb-3 lg:mb-5 xl:mb-6">
+          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 sm:px-3.5 sm:py-1 lg:px-4 lg:py-1.5 xl:px-5 xl:py-2 bg-[#7B4DFF] text-white -rotate-1 mb-1.5 sm:mb-2.5 lg:mb-5 xl:mb-6">
             <span className="font-mono-brutal text-[10px] sm:text-xs lg:text-[13px] xl:text-[15px] font-bold uppercase tracking-wider">
               {t.hero.greeting} {personal.firstName} 👋
             </span>
           </div>
 
           {/* Heavy Neo-Brutalist Display Title */}
-          <h1 className="font-display text-[1.85rem] sm:text-4xl md:text-[2.45rem] lg:text-[3.5rem] xl:text-[4.45rem] 2xl:text-[5.35rem] font-black uppercase leading-[0.92] tracking-tight text-black mb-2.5 sm:mb-3 lg:mb-5 xl:mb-6">
+          <h1 className="font-display text-[1.65rem] sm:text-4xl md:text-[2.45rem] lg:text-[3.5rem] xl:text-[4.45rem] 2xl:text-[5.35rem] font-black uppercase leading-[0.92] tracking-tight text-black mb-1.5 sm:mb-2.5 lg:mb-5 xl:mb-6">
             {t.hero.titleLine1}
             <br />
             {t.hero.titleLine2}
           </h1>
 
           {/* Concise Bio */}
-          <p className="font-mono-brutal text-[11px] sm:text-xs md:text-[13px] lg:text-[16px] xl:text-[18.5px] 2xl:text-[20px] leading-snug sm:leading-relaxed text-black/85 mb-3 sm:mb-4 lg:mb-7 xl:mb-8 max-w-3xl">
+          <p className="font-mono-brutal text-[11px] sm:text-xs md:text-[13px] lg:text-[16px] xl:text-[18.5px] 2xl:text-[20px] leading-snug sm:leading-relaxed text-black/85 mb-2.5 sm:mb-3.5 lg:mb-7 xl:mb-8 max-w-3xl">
             {personal.shortBio}
           </p>
 
           {/* Primary Action Buttons */}
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 xl:gap-4 mb-3 sm:mb-4 lg:mb-7 xl:mb-9">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-3.5 xl:gap-4 mb-2.5 sm:mb-3.5 lg:mb-7 xl:mb-9">
             <a
               href="#projects"
               onClick={(e) => {
@@ -114,7 +114,7 @@ export default function HeroSection({
                 smoothScrollToSection('projects', 680)
                 window.history.replaceState(null, '', '#projects')
               }}
-              className="nb-btn bg-[#B6F336] text-black px-4 py-2 sm:px-5 sm:py-2.5 lg:px-6 lg:py-3.5 xl:px-8 xl:py-4 text-[11px] sm:text-xs lg:text-sm xl:text-[15px] 2xl:text-base"
+              className="nb-btn bg-[#B6F336] text-black px-3.5 py-1.5 sm:px-5 sm:py-2.5 lg:px-6 lg:py-3.5 xl:px-8 xl:py-4 text-[10.5px] sm:text-xs lg:text-sm xl:text-[15px] 2xl:text-base"
             >
               <span>{t.hero.viewWork}</span>
               <ArrowUpRight className="size-3.5 sm:size-4 xl:size-5" strokeWidth={2.75} />
@@ -123,7 +123,7 @@ export default function HeroSection({
             <button
               type="button"
               onClick={onOpenResume}
-              className="nb-btn bg-white text-black px-4 py-2 sm:px-5 sm:py-2.5 lg:px-6 lg:py-3.5 xl:px-8 xl:py-4 text-[11px] sm:text-xs lg:text-sm xl:text-[15px] 2xl:text-base"
+              className="nb-btn bg-white text-black px-3.5 py-1.5 sm:px-5 sm:py-2.5 lg:px-6 lg:py-3.5 xl:px-8 xl:py-4 text-[10.5px] sm:text-xs lg:text-sm xl:text-[15px] 2xl:text-base"
             >
               <span>{t.hero.downloadCv}</span>
               <ArrowDown className="size-3.5 sm:size-4 xl:size-5" strokeWidth={2.75} />
@@ -132,12 +132,12 @@ export default function HeroSection({
 
           {/* Connect With Me Row */}
           <div>
-            <p className="font-mono-brutal text-[10px] lg:text-xs xl:text-[13px] font-bold uppercase tracking-widest text-black/75 mb-1.5 sm:mb-2.5 lg:mb-3 xl:mb-3.5">
+            <p className="font-mono-brutal text-[9.5px] sm:text-[10px] lg:text-xs xl:text-[13px] font-bold uppercase tracking-widest text-black/75 mb-1.5 sm:mb-2 lg:mb-3 xl:mb-3.5">
               {t.hero.connectWithMe}
             </p>
             <SocialButtonsRow
               onEmailClick={onOpenContact}
-              sizeClass="size-8 sm:size-9 lg:size-11 xl:size-12 xl:[&_svg]:size-[22px]"
+              sizeClass="size-7 sm:size-9 lg:size-11 xl:size-12 xl:[&_svg]:size-[22px]"
             />
           </div>
         </motion.div>
@@ -151,7 +151,7 @@ export default function HeroSection({
         className="pink-dot-bg flex relative overflow-hidden"
       >
         <div
-          className={`relative flex-1 px-3 py-3 sm:px-5 sm:py-4 md:px-4 md:py-4 lg:px-6 lg:py-4 xl:px-7 xl:py-5 flex flex-col justify-between gap-2 section-focus-content ${
+          className={`relative flex-1 px-3 pt-2.5 pb-3 sm:px-5 sm:py-3.5 md:px-4 md:py-3.5 lg:px-6 lg:py-3.5 xl:px-7 xl:py-4 flex flex-col justify-between gap-1.5 sm:gap-2 section-focus-content ${
             isBlurred ? 'section-focus-blurred' : ''
           }`}
         >
@@ -191,8 +191,9 @@ export default function HeroSection({
               className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 py-0.5 sm:px-2.5 sm:py-1 xl:px-3 xl:py-1.5 bg-[#FDE047] border-2 border-black shadow-[3px_3px_0px_#000] xl:shadow-[4px_4px_0px_#000] ${shouldReduceMotion ? 'rotate-2' : 'anim-float-sticker-b'
                 }`}
             >
+              <Zap size={10} strokeWidth={2.5} className="fill-black text-black shrink-0" />
               <span className="font-mono-brutal text-[8px] sm:text-[9px] xl:text-[10px] font-bold uppercase tracking-wider text-black">
-                ⚡ BATAM • ID
+                BATAM • ID
               </span>
             </div>
           </motion.div>
@@ -225,7 +226,7 @@ export default function HeroSection({
           {/* Lower-Left Open Pocket Starburst */}
           <motion.div
             style={shouldReduceMotion ? undefined : { x: codeShiftX, y: codeShiftY, willChange: 'transform' }}
-            className="absolute bottom-1 left-0 sm:bottom-3 sm:left-1 xl:bottom-5 xl:left-2 z-10 pointer-events-none select-none"
+            className="absolute bottom-5 left-0 sm:bottom-6 sm:left-1 xl:bottom-7 xl:left-2 z-10 pointer-events-none select-none"
             aria-hidden="true"
           >
             <div className={shouldReduceMotion ? 'rotate-6' : 'anim-float-sticker-b'}>
@@ -236,7 +237,7 @@ export default function HeroSection({
           {/* Lower-Right Open Pocket Starburst */}
           <motion.div
             style={shouldReduceMotion ? undefined : { x: limeShiftX, y: limeShiftY, willChange: 'transform' }}
-            className="absolute bottom-2 right-0 sm:bottom-4 sm:right-1 xl:bottom-7 xl:right-2 z-10 pointer-events-none select-none"
+            className="absolute bottom-5 right-0 sm:bottom-6 sm:right-1 xl:bottom-7 xl:right-2 z-10 pointer-events-none select-none"
             aria-hidden="true"
           >
             <div className={shouldReduceMotion ? '-rotate-6' : 'anim-spin-star'}>
@@ -325,10 +326,10 @@ export default function HeroSection({
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
             viewport={{ once: false, amount: 0.15 }}
             transition={{ duration: 0.45, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-            className="relative w-full max-w-[268px] sm:max-w-[335px] md:max-w-[278px] lg:max-w-[365px] xl:max-w-[445px] 2xl:max-w-[485px] pt-1"
+            className="relative w-full max-w-[260px] sm:max-w-[325px] md:max-w-[275px] lg:max-w-[350px] xl:max-w-[425px] 2xl:max-w-[475px]"
           >
             {/* Transparent Person Cutout (background-free, nested above Personal Biodata) */}
-            <div className="relative z-10 w-[195px] sm:w-[235px] md:w-[205px] lg:w-[265px] xl:w-[310px] 2xl:w-[355px] mx-auto group">
+            <div className="relative z-10 w-[160px] sm:w-[205px] md:w-[190px] lg:w-[235px] xl:w-[265px] 2xl:w-[320px] mx-auto group">
               <motion.div
                 style={
                   shouldReduceMotion
@@ -357,31 +358,31 @@ export default function HeroSection({
                   ? undefined
                   : { x: codeShiftX, y: codeShiftY, willChange: 'transform' }
               }
-              className="relative z-20 -mt-14 sm:-mt-20 md:-mt-16 lg:-mt-24 xl:-mt-28 2xl:-mt-32 mx-auto w-full sm:w-[325px] md:w-[276px] lg:w-[350px] xl:w-[420px] 2xl:w-[455px]"
+              className="relative z-20 -mt-14 sm:-mt-20 md:-mt-16 lg:-mt-24 xl:-mt-28 2xl:-mt-32 mx-auto w-full sm:w-[315px] md:w-[272px] lg:w-[340px] xl:w-[405px] 2xl:w-[450px]"
             >
               {/* Spinning Yellow Starburst anchored to outer corner of Biodata card (never collides) */}
               <div
-                className={`absolute -top-4 -left-2.5 sm:-top-5 sm:-left-3.5 z-30 pointer-events-none select-none ${shouldReduceMotion ? '' : 'anim-spin-star'
+                className={`absolute -top-3.5 -left-2.5 sm:-top-5 sm:-left-3.5 z-30 pointer-events-none select-none ${shouldReduceMotion ? '' : 'anim-spin-star'
                   }`}
                 aria-hidden="true"
               >
-                <StarburstSvg sizeClass="size-7 sm:size-8 xl:size-10" fill="#FDE047" />
+                <StarburstSvg sizeClass="size-6 sm:size-8 xl:size-10" fill="#FDE047" />
               </div>
 
               {/* Smaller Yellow Starburst echoing at bottom-right outer corner of Biodata card */}
               <div
-                className={`absolute -bottom-3 -right-2 sm:-bottom-3.5 sm:-right-3 z-30 pointer-events-none select-none ${shouldReduceMotion ? 'rotate-12' : 'anim-float-sticker-b'
+                className={`absolute -bottom-2.5 -right-2 sm:-bottom-3 sm:-right-3 z-30 pointer-events-none select-none ${shouldReduceMotion ? 'rotate-12' : 'anim-float-sticker-b'
                   }`}
                 aria-hidden="true"
               >
                 <StarburstSvg sizeClass="size-4 sm:size-5 xl:size-6" fill="#FDE047" />
               </div>
             <div
-              className={`w-full bg-[#7B4DFF] border-[3px] border-black shadow-[5px_5px_0px_#000] p-2.5 sm:p-3 xl:p-4 text-white transition-transform duration-300 ease-out hover:scale-[1.02] ${shouldReduceMotion ? '' : 'anim-float-code'
+              className={`w-full bg-[#7B4DFF] border-[3px] border-black shadow-[5px_5px_0px_#000] p-2 sm:p-2.5 lg:p-3 xl:p-3.5 text-white transition-transform duration-300 ease-out hover:scale-[1.02] ${shouldReduceMotion ? '' : 'anim-float-code'
                 }`}
             >
-              <div className="flex items-center justify-between gap-2 pb-1.5 mb-1.5 sm:mb-2 border-b-2 border-white/25">
-                <span className="font-mono-brutal text-[9px] sm:text-[10px] xl:text-[11px] font-bold uppercase tracking-widest text-[#B6F336]">
+              <div className="flex items-center justify-between gap-2 pb-1 sm:pb-1.5 mb-1 sm:mb-1.5 border-b-2 border-white/25">
+                <span className="font-mono-brutal text-[8.5px] sm:text-[10px] xl:text-[11px] font-bold uppercase tracking-widest text-[#B6F336]">
                   {t.hero.biodataTitle}
                 </span>
                 <span
@@ -391,7 +392,7 @@ export default function HeroSection({
                 />
               </div>
 
-              <dl className="font-mono-brutal text-[10px] sm:text-[11px] xl:text-xs leading-tight sm:leading-snug space-y-1">
+              <dl className="font-mono-brutal text-[9.5px] sm:text-[10.5px] lg:text-[11px] xl:text-xs leading-tight sm:leading-snug space-y-0.5 sm:space-y-1">
                 <div className="flex items-baseline gap-1.5 sm:gap-2">
                   <dt className="w-14 sm:w-16 shrink-0 text-white/75 uppercase text-[9px] sm:text-[10px]">
                     {t.hero.biodataLabels.name}
@@ -475,7 +476,7 @@ export default function HeroSection({
             aria-hidden="true"
           >
             <div className={shouldReduceMotion ? '' : 'anim-spin-star'}>
-              <StarburstSvg sizeClass="size-8 sm:size-10 xl:size-[48px]" />
+              <StarburstSvg sizeClass="size-6 sm:size-9 xl:size-10" />
             </div>
           </motion.div>
         </div>
