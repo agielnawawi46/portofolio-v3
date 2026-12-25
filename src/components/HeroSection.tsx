@@ -73,11 +73,11 @@ export default function HeroSection({
   return (
     <section
       id="hero"
-      className="relative z-0 overflow-hidden grid grid-cols-1 md:grid-cols-2 min-h-[calc(100dvh-51px)] sm:min-h-[calc(100dvh-59px)] border-b-[3px] border-black"
+      className="relative z-0 overflow-hidden grid grid-cols-1 grid-rows-2 md:grid-cols-2 md:grid-rows-1 min-h-[calc(100dvh-51px)] sm:min-h-[calc(100dvh-59px)] border-b-[3px] border-black"
       aria-label="Hero section"
     >
       {/* ── LEFT COLUMN: Grid Canvas + Intro + CTAs ── */}
-      <div className="hero-grid-bg px-4 py-2.5 sm:px-7 sm:py-4 md:px-6 md:py-5 lg:px-7 lg:py-6 xl:px-8 xl:py-7 2xl:px-10 border-b-[3px] md:border-b-0 md:border-r-[3px] border-black flex flex-col justify-center">
+      <div className="hero-grid-bg px-5 py-4 sm:px-7 sm:py-5 md:px-6 md:py-5 lg:px-7 lg:py-6 xl:px-8 xl:py-7 2xl:px-10 border-b-[3px] md:border-b-0 md:border-r-[3px] border-black flex flex-col justify-center">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -86,26 +86,26 @@ export default function HeroSection({
           className={`w-full max-w-none section-focus-content ${isBlurred ? 'section-focus-blurred' : ''}`}
         >
           {/* Purple Greeting Badge */}
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 sm:px-3.5 sm:py-1 lg:px-4 lg:py-1.5 xl:px-5 xl:py-2 bg-[#7B4DFF] text-white -rotate-1 mb-1.5 sm:mb-2.5 lg:mb-5 xl:mb-6">
+          <div className="inline-flex items-center gap-2 px-3 py-0.5 sm:px-3.5 sm:py-1 lg:px-4 lg:py-1.5 xl:px-5 xl:py-2 bg-[#7B4DFF] text-white -rotate-1 mb-2 sm:mb-3 lg:mb-5 xl:mb-6">
             <span className="font-mono-brutal text-[10px] sm:text-xs lg:text-[13px] xl:text-[15px] font-bold uppercase tracking-wider">
               {t.hero.greeting} {personal.firstName} 👋
             </span>
           </div>
 
           {/* Heavy Neo-Brutalist Display Title */}
-          <h1 className="font-display text-[1.65rem] sm:text-4xl md:text-[2.45rem] lg:text-[3.5rem] xl:text-[4.45rem] 2xl:text-[5.35rem] font-black uppercase leading-[0.92] tracking-tight text-black mb-1.5 sm:mb-2.5 lg:mb-5 xl:mb-6">
+          <h1 className="font-display text-[1.8rem] sm:text-4xl md:text-[2.45rem] lg:text-[3.5rem] xl:text-[4.45rem] 2xl:text-[5.35rem] font-black uppercase leading-[0.92] tracking-tight text-black mb-2 sm:mb-3 lg:mb-5 xl:mb-6">
             {t.hero.titleLine1}
             <br />
             {t.hero.titleLine2}
           </h1>
 
           {/* Concise Bio */}
-          <p className="font-mono-brutal text-[11px] sm:text-xs md:text-[13px] lg:text-[16px] xl:text-[18.5px] 2xl:text-[20px] leading-snug sm:leading-relaxed text-black/85 mb-2.5 sm:mb-3.5 lg:mb-7 xl:mb-8 max-w-3xl">
+          <p className="font-mono-brutal text-[11.5px] sm:text-xs md:text-[13px] lg:text-[16px] xl:text-[18.5px] 2xl:text-[20px] leading-snug sm:leading-relaxed text-black/85 mb-3 sm:mb-4 lg:mb-7 xl:mb-8 max-w-3xl">
             {personal.shortBio}
           </p>
 
           {/* Primary Action Buttons */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3.5 xl:gap-4 mb-2.5 sm:mb-3.5 lg:mb-7 xl:mb-9">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 xl:gap-4 mb-3 sm:mb-4 lg:mb-7 xl:mb-9">
             <a
               href="#projects"
               onClick={(e) => {
@@ -114,7 +114,7 @@ export default function HeroSection({
                 smoothScrollToSection('projects', 680)
                 window.history.replaceState(null, '', '#projects')
               }}
-              className="nb-btn bg-[#B6F336] text-black px-3.5 py-1.5 sm:px-5 sm:py-2.5 lg:px-6 lg:py-3.5 xl:px-8 xl:py-4 text-[10.5px] sm:text-xs lg:text-sm xl:text-[15px] 2xl:text-base"
+              className="nb-btn bg-[#B6F336] text-black px-4 py-2 sm:px-5 sm:py-2.5 lg:px-6 lg:py-3.5 xl:px-8 xl:py-4 text-[11px] sm:text-xs lg:text-sm xl:text-[15px] 2xl:text-base"
             >
               <span>{t.hero.viewWork}</span>
               <ArrowUpRight className="size-3.5 sm:size-4 xl:size-5" strokeWidth={2.75} />
@@ -123,7 +123,7 @@ export default function HeroSection({
             <button
               type="button"
               onClick={onOpenResume}
-              className="nb-btn bg-white text-black px-3.5 py-1.5 sm:px-5 sm:py-2.5 lg:px-6 lg:py-3.5 xl:px-8 xl:py-4 text-[10.5px] sm:text-xs lg:text-sm xl:text-[15px] 2xl:text-base"
+              className="nb-btn bg-white text-black px-4 py-2 sm:px-5 sm:py-2.5 lg:px-6 lg:py-3.5 xl:px-8 xl:py-4 text-[11px] sm:text-xs lg:text-sm xl:text-[15px] 2xl:text-base"
             >
               <span>{t.hero.downloadCv}</span>
               <ArrowDown className="size-3.5 sm:size-4 xl:size-5" strokeWidth={2.75} />
@@ -132,12 +132,12 @@ export default function HeroSection({
 
           {/* Connect With Me Row */}
           <div>
-            <p className="font-mono-brutal text-[9.5px] sm:text-[10px] lg:text-xs xl:text-[13px] font-bold uppercase tracking-widest text-black/75 mb-1.5 sm:mb-2 lg:mb-3 xl:mb-3.5">
+            <p className="font-mono-brutal text-[10px] lg:text-xs xl:text-[13px] font-bold uppercase tracking-widest text-black/75 mb-1.5 sm:mb-2 lg:mb-3 xl:mb-3.5">
               {t.hero.connectWithMe}
             </p>
             <SocialButtonsRow
               onEmailClick={onOpenContact}
-              sizeClass="size-7 sm:size-9 lg:size-11 xl:size-12 xl:[&_svg]:size-[22px]"
+              sizeClass="size-8 sm:size-9 lg:size-11 xl:size-12 xl:[&_svg]:size-[22px]"
             />
           </div>
         </motion.div>
@@ -151,7 +151,7 @@ export default function HeroSection({
         className="pink-dot-bg flex relative overflow-hidden"
       >
         <div
-          className={`relative flex-1 px-3 pt-2.5 pb-3 sm:px-5 sm:py-3.5 md:px-4 md:py-3.5 lg:px-6 lg:py-3.5 xl:px-7 xl:py-4 flex flex-col justify-between gap-1.5 sm:gap-2 section-focus-content ${
+          className={`relative flex-1 px-3 py-2.5 sm:px-5 sm:py-3.5 md:px-4 md:py-3.5 lg:px-6 lg:py-3.5 xl:px-7 xl:py-4 flex flex-col justify-between gap-1 sm:gap-2 section-focus-content ${
             isBlurred ? 'section-focus-blurred' : ''
           }`}
         >
@@ -200,7 +200,7 @@ export default function HeroSection({
         </div>
 
         {/* Center Stage: Upper Side Accents + Varied Starbursts + Large Cutout Portrait + Biodata Card */}
-        <div className="relative flex-1 flex items-center justify-center my-0.5">
+        <div className="relative flex-1 flex items-center justify-center">
           {/* Upper-Mid Left Varied White Starburst */}
           <motion.div
             style={shouldReduceMotion ? undefined : { x: limeShiftX, y: limeShiftY, willChange: 'transform' }}
@@ -329,7 +329,7 @@ export default function HeroSection({
             className="relative w-full max-w-[260px] sm:max-w-[325px] md:max-w-[275px] lg:max-w-[350px] xl:max-w-[425px] 2xl:max-w-[475px]"
           >
             {/* Transparent Person Cutout (background-free, nested above Personal Biodata) */}
-            <div className="relative z-10 w-[160px] sm:w-[205px] md:w-[190px] lg:w-[235px] xl:w-[265px] 2xl:w-[320px] mx-auto group">
+            <div className="relative z-10 w-[148px] sm:w-[190px] md:w-[190px] lg:w-[235px] xl:w-[265px] 2xl:w-[320px] mx-auto group">
               <motion.div
                 style={
                   shouldReduceMotion
