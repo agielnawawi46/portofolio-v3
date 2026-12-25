@@ -1,5 +1,5 @@
 import { MapPin, ArrowRight } from 'lucide-react'
-import { portfolioData } from '../data/portfolioData'
+import { useLanguage } from '../context/LanguageContext'
 import NeoModal from './NeoModal'
 
 interface AboutModalProps {
@@ -15,7 +15,8 @@ export default function AboutModal({
   onOpenResume,
   onOpenContact,
 }: AboutModalProps) {
-  const { personal, skills } = portfolioData.en
+  const { data, t } = useLanguage()
+  const { personal, skills } = data
 
   const categories = ['Frontend', 'Backend', 'Tools'] as const
 
@@ -23,18 +24,18 @@ export default function AboutModal({
     <NeoModal
       open={open}
       onClose={onClose}
-      title={`ABOUT // ${personal.name}`}
+      title={`${t.modals.aboutPrefix} ${personal.name}`}
       headerBg="bg-[#B6F336]"
       maxWidthClass="max-w-4xl"
     >
       <div className="p-6 sm:p-8 bg-white space-y-6">
         {/* Top Profile Row */}
         <div className="flex flex-col sm:flex-row gap-6 items-start">
-          <div className="w-32 sm:w-40 shrink-0 border-[3px] border-black shadow-[5px_5px_0px_#000] bg-[#FF7EA5] p-1.5">
+          <div className="w-32 sm:w-40 shrink-0 border-[3px] border-black shadow-[5px_5px_0px_#000] bg-[#FF7EA5] pt-2 px-2 pb-0 overflow-hidden">
             <img
-              src="/foto.jpg"
+              src="/foto.png"
               alt={personal.name}
-              className="w-full aspect-[4/5] object-cover object-top border-2 border-black"
+              className="w-full aspect-[4/5] object-contain object-bottom nb-portrait-cutout"
             />
           </div>
 
@@ -97,7 +98,7 @@ export default function AboutModal({
             }}
             className="nb-btn bg-[#B6F336] text-black px-5 py-2.5 text-xs"
           >
-            <span>VIEW FULL RESUME</span>
+            <span>{t.modals.viewResume}</span>
             <ArrowRight size={14} />
           </button>
 
@@ -109,7 +110,7 @@ export default function AboutModal({
             }}
             className="nb-btn bg-[#7B4DFF] text-white px-5 py-2.5 text-xs"
           >
-            <span>GET IN TOUCH</span>
+            <span>{t.modals.getInTouch}</span>
             <ArrowRight size={14} />
           </button>
         </div>

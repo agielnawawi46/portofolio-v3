@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, ChevronDown, ChevronUp } from 'lucide-react'
-import { portfolioData } from '../data/portfolioData'
+import { useLanguage } from '../context/LanguageContext'
 import { smoothScrollToSection } from '../utils/smoothScroll'
 import SectionFocusVeil from './SectionFocusVeil'
 
@@ -40,7 +40,8 @@ export default function SkillsSection({
   onFocusSkills,
   onClearFocus,
 }: SkillsSectionProps) {
-  const { skills } = portfolioData.en
+  const { data, t } = useLanguage()
+  const { skills } = data
   const featuredSkills = skills.filter((s) => s.featured)
   const [showAll, setShowAll] = useState(false)
   const [activeCat, setActiveCat] = useState<'ALL' | 'Frontend' | 'Backend' | 'Tools'>('ALL')
@@ -72,7 +73,7 @@ export default function SkillsSection({
           onClick={handleToggleShowAll}
           className="bg-[#7B4DFF] text-white px-5 py-3 md:border-r-[3px] border-b-[3px] md:border-b-0 border-black flex items-center text-left hover:bg-[#6938f0] transition-colors cursor-pointer"
           aria-expanded={showAll}
-          aria-label="Toggle full skills list"
+          aria-label={t.skills.toggleAria}
         >
           <div
             className={`w-full flex md:flex-col items-center md:items-start justify-between md:justify-center gap-1 section-focus-content ${
@@ -80,12 +81,14 @@ export default function SkillsSection({
             }`}
           >
             <span className="font-display text-lg sm:text-xl font-black uppercase tracking-wide">
-              SKILLS
+              {t.skills.heading}
             </span>
             <span className="inline-flex items-center gap-2 font-mono-brutal text-xs font-bold">
               <ArrowRight size={18} strokeWidth={2.5} />
               <span className="md:hidden text-[11px] uppercase">
-                {showAll ? 'Hide All' : `All (${skills.length})`}
+                {showAll
+                  ? t.skills.hideAllMobile
+                  : `${t.skills.allCountMobile} (${skills.length})`}
               </span>
             </span>
           </div>
@@ -124,14 +127,16 @@ export default function SkillsSection({
           {/* Subtle corner toggle for viewing all 21 skills */}
           <div className="mt-2 pt-1.5 border-t border-black/15 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
             <span className="font-mono-brutal text-[10px] uppercase tracking-wider text-black/60">
-              CORE STACK • FULL-STACK WEB ENGINEERING
+              {t.skills.coreStack}
             </span>
             <button
               type="button"
               onClick={handleToggleShowAll}
               className="shrink-0 whitespace-nowrap inline-flex items-center gap-1 font-mono-brutal text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 bg-white border-2 border-black shadow-[2px_2px_0px_#000] hover:bg-[#B6F336] transition-colors cursor-pointer"
             >
-              <span>{showAll ? 'HIDE FULL STACK' : `VIEW ALL (${skills.length})`}</span>
+              <span>
+                {showAll ? t.skills.hideFullStack : `${t.skills.viewAll} (${skills.length})`}
+              </span>
               {showAll ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
             </button>
           </div>
@@ -155,7 +160,7 @@ export default function SkillsSection({
             >
               <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
                 <h3 className="font-display text-sm sm:text-base font-black uppercase">
-                  COMPLETE TECHNICAL TOOLKIT
+                  {t.skills.toolkitHeading}
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {(['ALL', 'Frontend', 'Backend', 'Tools'] as const).map((cat) => (
@@ -168,7 +173,7 @@ export default function SkillsSection({
                         : 'bg-white text-black hover:bg-[#F3F3EE]'
                         }`}
                     >
-                      {cat}
+                      {cat === 'ALL' ? t.skills.allCategory : cat}
                     </button>
                   ))}
                 </div>
@@ -208,7 +213,7 @@ export default function SkillsSection({
         active={isBlurred}
         onClear={onClearFocus}
         zIndexClass="z-20"
-        label="Restore focus to Skills section"
+        label={t.veil.skills}
       />
     </section>
   )

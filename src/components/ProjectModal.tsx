@@ -1,6 +1,8 @@
 import { ExternalLink, GitFork, CheckCircle2, Layers, Lock, Tag } from 'lucide-react'
 import type { Project } from '../data/portfolioData'
+import { useLanguage } from '../context/LanguageContext'
 import NeoModal from './NeoModal'
+import ProjectUiUxPreview from './ProjectUiUxPreview'
 
 interface ProjectModalProps {
   project: Project | null
@@ -13,6 +15,8 @@ export default function ProjectModal({
   onClose,
   onShowDemoToast,
 }: ProjectModalProps) {
+  const { t } = useLanguage()
+
   if (!project) return null
 
   const handleDemoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -26,22 +30,22 @@ export default function ProjectModal({
     <NeoModal
       open={Boolean(project)}
       onClose={onClose}
-      title={`PROJECT // ${project.title}`}
+      title={`${t.modals.projectPrefix} ${project.title}`}
       headerBg="bg-[#FF7EA5]"
       maxWidthClass="max-w-4xl"
     >
       {/* Visual Banner */}
-      <div className="bg-[#B6F336] p-4 sm:p-6 border-b-[3px] border-black">
-        <div className="relative border-[3px] border-black bg-[#FAF8F2] h-52 sm:h-64 flex items-center justify-center p-6 subtle-grid-bg overflow-hidden">
+      <div className="bg-[#B6F336] p-4 sm:p-5 border-b-[3px] border-black">
+        <div className="relative border-[3px] border-black bg-[#FAF8F2] h-40 sm:h-48 flex items-center justify-center p-5 subtle-grid-bg overflow-hidden">
           <span className="absolute top-3 left-3 px-2.5 py-1 bg-black text-white font-mono-brutal text-[10px] font-bold uppercase tracking-wider">
             {project.category}
           </span>
           <span className="absolute top-3 right-3 px-2.5 py-1 bg-[#7B4DFF] text-white border-2 border-black font-mono-brutal text-[10px] font-bold uppercase tracking-wider">
             {project.liveDemoUrl === '#'
               ? project.githubUrl
-                ? 'LOCAL READY'
-                : 'INTERNAL ENTERPRISE'
-              : 'LIVE NOW'}
+                ? t.modals.localReady
+                : t.modals.internalEnterprise
+              : t.modals.liveNow}
           </span>
 
           <div className="absolute inset-0 p-8 sm:p-10 flex items-center justify-center">
@@ -78,7 +82,7 @@ export default function ProjectModal({
               className="nb-btn bg-[#B6F336] text-black px-4 py-2 text-xs"
             >
               <ExternalLink size={14} />
-              <span>LIVE DEMO</span>
+              <span>{t.modals.liveDemo}</span>
             </a>
 
             {project.githubUrl ? (
@@ -91,7 +95,7 @@ export default function ProjectModal({
                     className="nb-btn bg-white text-black px-3.5 py-2 text-xs"
                   >
                     <GitFork size={14} />
-                    <span>FRONTEND</span>
+                    <span>{t.modals.frontend}</span>
                   </a>
                   <a
                     href={project.githubUrl2}
@@ -100,7 +104,7 @@ export default function ProjectModal({
                     className="nb-btn bg-white text-black px-3.5 py-2 text-xs"
                   >
                     <GitFork size={14} />
-                    <span>BACKEND</span>
+                    <span>{t.modals.backend}</span>
                   </a>
                 </>
               ) : (
@@ -111,17 +115,20 @@ export default function ProjectModal({
                   className="nb-btn bg-white text-black px-4 py-2 text-xs"
                 >
                   <GitFork size={14} />
-                  <span>SOURCE CODE</span>
+                  <span>{t.modals.sourceCode}</span>
                 </a>
               )
             ) : (
               <span className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#F7F7F5] border-2 border-black font-mono-brutal text-[11px] font-bold uppercase text-black">
                 <Lock size={13} />
-                <span>PRIVATE / INTERNAL REPO</span>
+                <span>{t.modals.privateRepo}</span>
               </span>
             )}
           </div>
         </div>
+
+        {/* Interactive UI/UX Website Preview & Architecture */}
+        <ProjectUiUxPreview key={project.id} project={project} />
 
         {/* Content Columns */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -129,7 +136,7 @@ export default function ProjectModal({
           <div className="lg:col-span-7 space-y-5">
             <div>
               <h3 className="font-display text-sm font-black uppercase tracking-wide mb-2">
-                PROJECT OVERVIEW
+                {t.modals.overview}
               </h3>
               <p className="font-mono-brutal text-xs sm:text-sm leading-relaxed text-black/85">
                 {project.longDescription}
@@ -139,7 +146,7 @@ export default function ProjectModal({
             <div className="border-[2.5px] border-black bg-[#F7F7F5] shadow-[4px_4px_0px_#000] p-4 sm:p-5">
               <h4 className="font-mono-brutal text-xs font-bold uppercase tracking-wider flex items-center gap-2 mb-3">
                 <CheckCircle2 size={15} className="text-[#7B4DFF]" />
-                KEY HIGHLIGHTS &amp; ARCHITECTURE
+                {t.modals.highlights}
               </h4>
               <ul className="space-y-2">
                 {project.highlights.map((item) => (
@@ -160,7 +167,7 @@ export default function ProjectModal({
             <div className="border-[2.5px] border-black bg-white shadow-[4px_4px_0px_#000] p-4 sm:p-5">
               <h3 className="font-mono-brutal text-xs font-bold uppercase tracking-wider flex items-center gap-2 mb-3">
                 <Tag size={14} className="text-[#7B4DFF]" />
-                TECH STACK
+                {t.modals.techStack}
               </h3>
               <div className="flex flex-wrap gap-2">
                 {project.techStack.map((tech) => (
@@ -177,23 +184,25 @@ export default function ProjectModal({
             <div className="border-[2.5px] border-black bg-[#7B4DFF] text-white shadow-[4px_4px_0px_#000] p-4 sm:p-5">
               <h3 className="font-mono-brutal text-xs font-bold uppercase tracking-wider flex items-center gap-2 mb-3">
                 <Layers size={14} />
-                SPECIFICATIONS
+                {t.modals.specs}
               </h3>
               <div className="grid grid-cols-2 gap-3 font-mono-brutal text-xs">
                 <div>
-                  <span className="text-[10px] uppercase opacity-75 block">CATEGORY</span>
+                  <span className="text-[10px] uppercase opacity-75 block">{t.modals.category}</span>
                   <span className="font-bold">{project.category}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase opacity-75 block">PLATFORM</span>
-                  <span className="font-bold">Full-Stack Web</span>
+                  <span className="text-[10px] uppercase opacity-75 block">{t.modals.platform}</span>
+                  <span className="font-bold">{t.modals.platformValue}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase opacity-75 block">STACK COUNT</span>
-                  <span className="font-bold">{project.techStack.length} Technologies</span>
+                  <span className="text-[10px] uppercase opacity-75 block">{t.modals.stackCount}</span>
+                  <span className="font-bold">
+                    {project.techStack.length} {t.modals.technologies}
+                  </span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase opacity-75 block">DEVELOPER</span>
+                  <span className="text-[10px] uppercase opacity-75 block">{t.modals.developer}</span>
                   <span className="font-bold">Agiel Nawawi</span>
                 </div>
               </div>

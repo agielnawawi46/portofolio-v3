@@ -156,6 +156,28 @@ body {
   background: #FFFFFF;
 }
 
+.nb-home-pill {
+  box-shadow: 4px 4px 0px #000000;
+  transition: translate 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.nb-home-pill:hover {
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.nb-home-pill:active {
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.nb-portrait-cutout {
+  filter:
+    drop-shadow(2px 0 0 #000000)
+    drop-shadow(-2px 0 0 #000000)
+    drop-shadow(0 -2px 0 #000000)
+    drop-shadow(0 2px 0 #000000)
+    drop-shadow(5px 5px 0 #000000);
+}
+
 /* ─────────────────────────────────────────────── */
 /* Scrollbar & Focus                               */
 /* ─────────────────────────────────────────────── */
@@ -293,6 +315,11 @@ body {
 /* ─────────────────────────────────────────────── */
 /* Print Styling for Resume Modal                  */
 /* ─────────────────────────────────────────────── */
+@page {
+  size: A4 portrait;
+  margin: 14mm 15mm;
+}
+
 @media print {
   body {
     background: #FFFFFF !important;

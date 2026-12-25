@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Check, MapPin, Send } from 'lucide-react'
-import { portfolioData } from '../data/portfolioData'
+import { useLanguage } from '../context/LanguageContext'
 import { GithubSvg, LinkedinSvg, MailSvg, WhatsappSvg } from './SocialIcons'
 import NeoModal from './NeoModal'
 
@@ -10,7 +10,8 @@ interface ContactModalProps {
 }
 
 export default function ContactModal({ open, onClose }: ContactModalProps) {
-  const { personal } = portfolioData.en
+  const { data, t } = useLanguage()
+  const { personal } = data
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle')
 
@@ -66,7 +67,7 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
     <NeoModal
       open={open}
       onClose={onClose}
-      title="GET IN TOUCH // CONTACT AGIEL"
+      title={t.modals.contactTitle}
       headerBg="bg-[#7B4DFF] text-white"
       maxWidthClass="max-w-4xl"
     >
@@ -75,10 +76,10 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
         <div className="md:col-span-5 bg-[#B6F336] p-6 sm:p-7 border-b-[3px] md:border-b-0 md:border-r-[3px] border-black flex flex-col justify-between gap-5">
           <div>
             <h2 className="font-display text-2xl font-black uppercase text-black leading-tight mb-2">
-              LET&apos;S COLLABORATE
+              {t.modals.collaborate}
             </h2>
             <p className="font-mono-brutal text-xs text-black/85 leading-relaxed mb-5">
-              Open for full-stack web projects, freelance collaborations, or internships. Reach out anytime!
+              {t.modals.collaborateDesc}
             </p>
 
             <div className="space-y-3">
@@ -117,10 +118,10 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
         {/* Right Form Column */}
         <div className="md:col-span-7 bg-white p-6 sm:p-8">
           <h3 className="font-display text-lg font-black uppercase text-black mb-1">
-            SEND A MESSAGE
+            {t.modals.sendMessageTitle}
           </h3>
           <p className="font-mono-brutal text-xs text-black/70 mb-5">
-            Fill out the form below to compose an email directly.
+            {t.modals.sendMessageSub}
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -129,7 +130,7 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
                 htmlFor="modal-contact-name"
                 className="block font-mono-brutal text-[11px] font-bold uppercase mb-1.5"
               >
-                Your Name
+                {t.modals.yourName}
               </label>
               <input
                 id="modal-contact-name"
@@ -137,7 +138,7 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
                 required
                 value={form.name}
                 onChange={(e) => setForm((s) => ({ ...s, name: e.target.value }))}
-                placeholder="John Doe"
+                placeholder={t.modals.namePlaceholder}
                 className="w-full px-3.5 py-2.5 bg-[#F7F7F5] border-2 border-black font-mono-brutal text-xs focus:bg-white focus:outline-none"
               />
             </div>
@@ -147,7 +148,7 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
                 htmlFor="modal-contact-email"
                 className="block font-mono-brutal text-[11px] font-bold uppercase mb-1.5"
               >
-                Email Address
+                {t.modals.emailAddr}
               </label>
               <input
                 id="modal-contact-email"
@@ -155,7 +156,7 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
                 required
                 value={form.email}
                 onChange={(e) => setForm((s) => ({ ...s, email: e.target.value }))}
-                placeholder="john@example.com"
+                placeholder={t.modals.emailPlaceholder}
                 className="w-full px-3.5 py-2.5 bg-[#F7F7F5] border-2 border-black font-mono-brutal text-xs focus:bg-white focus:outline-none"
               />
             </div>
@@ -165,7 +166,7 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
                 htmlFor="modal-contact-message"
                 className="block font-mono-brutal text-[11px] font-bold uppercase mb-1.5"
               >
-                Project Details / Message
+                {t.modals.messageLabel}
               </label>
               <textarea
                 id="modal-contact-message"
@@ -173,7 +174,7 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
                 rows={4}
                 value={form.message}
                 onChange={(e) => setForm((s) => ({ ...s, message: e.target.value }))}
-                placeholder="Tell me about your idea, timeline, or question..."
+                placeholder={t.modals.messagePlaceholder}
                 className="w-full px-3.5 py-2.5 bg-[#F7F7F5] border-2 border-black font-mono-brutal text-xs focus:bg-white focus:outline-none resize-none"
               />
             </div>
@@ -190,12 +191,12 @@ export default function ContactModal({ open, onClose }: ContactModalProps) {
               {status === 'sent' ? (
                 <>
                   <Check size={15} />
-                  <span>EMAIL CLIENT OPENED!</span>
+                  <span>{t.modals.emailOpened}</span>
                 </>
               ) : (
                 <>
                   <Send size={14} />
-                  <span>{status === 'sending' ? 'PREPARING...' : 'SEND MESSAGE'}</span>
+                  <span>{status === 'sending' ? t.modals.preparing : t.modals.sendBtn}</span>
                 </>
               )}
             </button>

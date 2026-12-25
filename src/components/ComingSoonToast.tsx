@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { BookOpen, Rocket, Server, X } from 'lucide-react'
+import { useLanguage } from '../context/LanguageContext'
 
 interface ComingSoonToastProps {
   visible: boolean
@@ -13,6 +14,8 @@ export default function ComingSoonToast({
   onClose,
   mode = 'demo',
 }: ComingSoonToastProps) {
+  const { t } = useLanguage()
+
   useEffect(() => {
     if (!visible) return
     const timer = setTimeout(onClose, 5000)
@@ -58,7 +61,7 @@ export default function ComingSoonToast({
               }`}
             >
               <span className="font-mono-brutal text-[11px] font-bold uppercase tracking-wider">
-                {isBlog ? 'BLOG // COMING SOON' : 'DEPLOY_STATUS // LOCAL READY'}
+                {isBlog ? t.modals.toastBlogHeader : t.modals.toastDemoHeader}
               </span>
               <button
                 type="button"
@@ -81,20 +84,18 @@ export default function ComingSoonToast({
               </div>
 
               <h3 className="font-display text-lg sm:text-xl font-black uppercase text-black mb-2">
-                {isBlog ? 'ENGINEERING BLOG COMING SOON!' : 'PROJECT BUILT & READY!'}
+                {isBlog ? t.modals.toastBlogTitle : t.modals.toastDemoTitle}
               </h3>
 
               <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#F3F3EE] border-2 border-black font-mono-brutal text-[10px] font-bold uppercase tracking-wider mb-3">
                 <Server size={12} />
                 <span>
-                  {isBlog ? 'STATUS: WRITING FIRST POSTS' : 'STATUS: PENDING PUBLIC DEPLOY'}
+                  {isBlog ? t.modals.toastBlogStatus : t.modals.toastDemoStatus}
                 </span>
               </div>
 
               <p className="font-mono-brutal text-xs text-black/80 leading-relaxed mb-5 max-w-sm">
-                {isBlog
-                  ? 'Articles on Full-Stack Engineering with Next.js, Laravel, Express.js, and Django are currently in progress.'
-                  : 'This application is built and runs locally or on an internal corporate network, so a public live demo URL is not exposed.'}
+                {isBlog ? t.modals.toastBlogBody : t.modals.toastDemoBody}
               </p>
 
               <button
@@ -102,7 +103,7 @@ export default function ComingSoonToast({
                 onClick={onClose}
                 className="nb-btn w-full bg-[#B6F336] text-black py-2.5 text-xs"
               >
-                GOT IT
+                {t.modals.toastGotIt}
               </button>
             </div>
 

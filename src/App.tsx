@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
-import { type Project, type FocusSection } from './data/portfolioData'
+import { type FocusSection } from './data/portfolioData'
+import { useLanguage } from './context/LanguageContext'
 import Navbar from './components/Navbar'
 import HeroSection from './components/HeroSection'
 import SkillsSection from './components/SkillsSection'
@@ -12,15 +13,22 @@ import ContactModal from './components/ContactModal'
 import ResumeModal from './components/ResumeModal'
 import AboutModal from './components/AboutModal'
 import ComingSoonToast from './components/ComingSoonToast'
+import BackToHomeButton from './components/BackToHomeButton'
 
 export default function App() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+  const { data } = useLanguage()
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null)
   const [allProjectsOpen, setAllProjectsOpen] = useState(false)
   const [contactOpen, setContactOpen] = useState(false)
   const [resumeOpen, setResumeOpen] = useState(false)
   const [aboutOpen, setAboutOpen] = useState(false)
   const [toastMode, setToastMode] = useState<'demo' | 'blog' | null>(null)
   const [focusedSection, setFocusedSection] = useState<FocusSection>(null)
+
+  const selectedProject =
+    selectedProjectId !== null
+      ? (data.projects.find((p) => p.id === selectedProjectId) ?? null)
+      : null
 
   const hasOpenModal =
     selectedProject !== null ||
@@ -54,7 +62,7 @@ export default function App() {
         />
 
         <main className="flex-1 [overflow-anchor:none]">
-          {/* Screen 1: Hero + Skills (Hero keeps fixed viewport share so Skills drawer never shifts upward) */}
+          {/* Screen 1: Full-Viewport Hero (Skills begins right below the fold) */}
           <div className="flex flex-col">
             <HeroSection
               isBlurred={focusedSection !== null}
@@ -74,7 +82,7 @@ export default function App() {
           <FeaturedAboutRow
             focusedSection={focusedSection}
             onClearFocus={clearFocus}
-            onSelectProject={setSelectedProject}
+            onSelectProject={(project) => setSelectedProjectId(project.id)}
             onOpenAllProjects={() => setAllProjectsOpen(true)}
             onOpenFullProfile={() => setAboutOpen(true)}
           />
@@ -95,17 +103,19 @@ export default function App() {
         />
       </div>
 
+      <BackToHomeButton onBackHome={clearFocus} hidden={hasOpenModal} />
+
       {/* Interactive Modals & Notifications */}
       <ProjectModal
         project={selectedProject}
-        onClose={() => setSelectedProject(null)}
+        onClose={() => setSelectedProjectId(null)}
         onShowDemoToast={() => setToastMode('demo')}
       />
 
       <AllProjectsModal
         open={allProjectsOpen}
         onClose={() => setAllProjectsOpen(false)}
-        onSelectProject={setSelectedProject}
+        onSelectProject={(project) => setSelectedProjectId(project.id)}
       />
 
       <ContactModal

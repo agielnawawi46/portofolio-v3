@@ -1,5 +1,5 @@
 import React from 'react'
-import { portfolioData } from '../data/portfolioData'
+import { useLanguage } from '../context/LanguageContext'
 
 export function GithubSvg({ size = 16 }: { size?: number }) {
   return (
@@ -40,7 +40,8 @@ interface SocialButtonsRowProps {
 }
 
 export function SocialButtonsRow({ onEmailClick, sizeClass = 'size-9' }: SocialButtonsRowProps) {
-  const { personal } = portfolioData.en
+  const { data } = useLanguage()
+  const { personal } = data
   const waHref = `https://wa.me/${personal.phone.replace(/\D/gu, '')}`
 
   const items: Array<{

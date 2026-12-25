@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, Menu, X } from 'lucide-react'
-import { portfolioData, type FocusSection } from '../data/portfolioData'
+import { type FocusSection } from '../data/portfolioData'
+import { useLanguage } from '../context/LanguageContext'
 import { smoothScrollToSection } from '../utils/smoothScroll'
 
 interface NavbarProps {
@@ -11,22 +12,22 @@ interface NavbarProps {
   onOpenBlogToast: () => void
 }
 
-const navLinks = [
-  { href: '#hero', id: 'home', label: 'HOME' },
-  { href: '#skills', id: 'skills', label: 'SKILLS' },
-  { href: '#projects', id: 'projects', label: 'PROJECTS' },
-  { href: '#about', id: 'about', label: 'ABOUT' },
-  { href: '#experience', id: 'experience', label: 'EXPERIENCE' },
-  { href: '#blog', id: 'blog', label: 'BLOG', isBlog: true },
-]
-
 export default function Navbar({
   focusedSection,
   onFocusChange,
   onOpenContact,
   onOpenBlogToast,
 }: NavbarProps) {
-  const { personal } = portfolioData.en
+  const { lang, setLang, data, t } = useLanguage()
+  const { personal } = data
+  const navLinks: Array<{ href: string; id: string; label: string; isBlog?: boolean }> = [
+    { href: '#hero', id: 'home', label: t.nav.home },
+    { href: '#skills', id: 'skills', label: t.nav.skills },
+    { href: '#projects', id: 'projects', label: t.nav.projects },
+    { href: '#about', id: 'about', label: t.nav.about },
+    { href: '#experience', id: 'experience', label: t.nav.experience },
+    { href: '#blog', id: 'blog', label: t.nav.blog, isBlog: true },
+  ]
   const [activeSection, setActiveSection] = useState('home')
   const [hoveredId, setHoveredId] = useState<string | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -227,8 +228,8 @@ export default function Navbar({
         <a
           href="#hero"
           onClick={scrollToTop}
-          className="flex items-center gap-2 px-4 sm:px-6 bg-[#B6F336] border-r-[3px] border-black font-sans-brutal font-bold text-xs sm:text-sm tracking-tight text-black hover:bg-[#a7e629] transition-colors shrink-0"
-          aria-label="Go to top"
+          className="flex items-center lg:justify-center gap-2 px-3.5 sm:px-5 lg:px-4 lg:w-[176px] xl:w-[220px] bg-[#B6F336] border-r-[3px] border-black font-sans-brutal font-bold text-xs sm:text-sm tracking-tight text-black hover:bg-[#a7e629] transition-colors shrink-0 whitespace-nowrap"
+          aria-label={t.nav.goTop}
         >
           <span className="font-mono-brutal font-bold text-xs sm:text-sm">&lt;/&gt;</span>
           <span className="uppercase tracking-wide font-extrabold">{personal.brand}</span>
@@ -236,7 +237,7 @@ export default function Navbar({
 
         {/* Center Navigation Cell (White) — shown lg+ so md tablets/half-screens never crowd */}
         <nav
-          className="hidden lg:flex flex-1 items-center justify-center gap-5 xl:gap-8 px-4 bg-white"
+          className="hidden lg:flex flex-1 min-w-0 items-center justify-center lg:gap-4 xl:gap-6 2xl:gap-8 px-3 xl:px-6 bg-white"
           aria-label="Main navigation"
         >
           {navLinks.map((link) => {
@@ -250,7 +251,7 @@ export default function Navbar({
                 onMouseLeave={() => setHoveredId(null)}
                 onFocus={() => setHoveredId(link.id)}
                 onBlur={() => setHoveredId(null)}
-                className={`relative py-1.5 font-sans-brutal text-[11px] lg:text-xs font-bold uppercase tracking-widest transition-colors whitespace-nowrap ${
+                className={`relative py-1.5 font-sans-brutal text-[11px] xl:text-xs font-bold uppercase tracking-[0.06em] xl:tracking-widest transition-colors whitespace-nowrap ${
                   isHighlighted ? 'text-[#7B4DFF]' : 'text-black hover:text-[#7B4DFF]'
                 }`}
               >
@@ -269,6 +270,38 @@ export default function Navbar({
 
         {/* Right Actions */}
         <div className="flex items-stretch shrink-0">
+          {/* Language Switcher Cell (Neo-Brutalist framed pill inside white cell) */}
+          <div className="flex items-center px-2.5 sm:px-3.5 border-l-[3px] border-black bg-white">
+            <div className="inline-flex items-stretch border-2 border-black shadow-[2px_2px_0px_#000] bg-white overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setLang('id')}
+                aria-pressed={lang === 'id'}
+                title="Bahasa Indonesia"
+                className={`px-2 sm:px-2.5 py-1 font-mono-brutal text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider border-r-2 border-black transition-colors cursor-pointer ${
+                  lang === 'id'
+                    ? 'bg-[#FDE047] text-black'
+                    : 'bg-white text-black/65 hover:bg-[#B6F336] hover:text-black'
+                }`}
+              >
+                IN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang('en')}
+                aria-pressed={lang === 'en'}
+                title="English"
+                className={`px-2 sm:px-2.5 py-1 font-mono-brutal text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider transition-colors cursor-pointer ${
+                  lang === 'en'
+                    ? 'bg-[#FDE047] text-black'
+                    : 'bg-white text-black/65 hover:bg-[#B6F336] hover:text-black'
+                }`}
+              >
+                EN
+              </button>
+            </div>
+          </div>
+
           {/* Desktop & Tablet Contact CTA Cell (Purple) */}
           <button
             type="button"
@@ -276,9 +309,9 @@ export default function Navbar({
               setMenuOpen(false)
               onOpenContact()
             }}
-            className="hidden sm:flex items-center gap-2 px-5 lg:px-7 bg-[#7B4DFF] border-l-[3px] border-black text-white font-sans-brutal font-bold text-xs uppercase tracking-wider hover:bg-[#6938f0] transition-colors cursor-pointer"
+            className="hidden sm:flex items-center justify-center gap-2 px-4 xl:px-7 bg-[#7B4DFF] border-l-[3px] border-black text-white font-sans-brutal font-bold text-[11px] xl:text-xs uppercase tracking-wider hover:bg-[#6938f0] transition-colors cursor-pointer whitespace-nowrap"
           >
-            <span>CONTACT ME</span>
+            <span>{t.nav.contact}</span>
             <ArrowRight size={15} strokeWidth={2.5} />
           </button>
 
@@ -286,8 +319,8 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
-            className="lg:hidden flex items-center justify-center px-4 bg-white border-l-[3px] border-black text-black hover:bg-[#B6F336] transition-colors cursor-pointer"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="lg:hidden w-12 sm:w-14 flex items-center justify-center bg-white border-l-[3px] border-black text-black hover:bg-[#B6F336] transition-colors cursor-pointer"
+            aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
             aria-expanded={menuOpen}
           >
             {menuOpen ? <X size={20} strokeWidth={2.5} /> : <Menu size={20} strokeWidth={2.5} />}
@@ -305,7 +338,7 @@ export default function Navbar({
             transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="lg:hidden absolute inset-x-0 top-full z-40 border-t-[3px] border-b-[3px] border-black bg-white shadow-[0_6px_0_#000]"
           >
-            <nav className="flex flex-col" aria-label="Mobile navigation">
+            <nav className="flex flex-col divide-y-2 divide-black" aria-label="Mobile navigation">
               {navLinks.map((link) => {
                 const isActive = (focusedSection ?? activeSection) === link.id
                 return (
@@ -313,11 +346,19 @@ export default function Navbar({
                     key={link.id}
                     href={link.href}
                     onClick={(e) => handleLinkClick(e, link)}
-                    className={`px-5 py-3.5 text-xs font-sans-brutal font-bold uppercase tracking-widest border-b-2 border-black hover:bg-[#B6F336] transition-colors flex items-center justify-between ${
-                      isActive ? 'text-[#7B4DFF] border-l-[5px] border-l-[#7B4DFF]' : 'text-black'
+                    className={`px-5 py-3.5 text-xs font-sans-brutal font-bold uppercase tracking-widest hover:bg-[#B6F336] transition-colors flex items-center justify-between ${
+                      isActive ? 'bg-[#F7F7F5] text-[#7B4DFF]' : 'text-black'
                     }`}
                   >
-                    <span>{link.label}</span>
+                    <span className="inline-flex items-center gap-2.5">
+                      {isActive && (
+                        <span
+                          className="size-2 bg-[#7B4DFF] border border-black shrink-0"
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span>{link.label}</span>
+                    </span>
                     <ArrowRight size={14} />
                   </a>
                 )
@@ -328,9 +369,9 @@ export default function Navbar({
                   setMenuOpen(false)
                   onOpenContact()
                 }}
-                className="sm:hidden px-5 py-4 text-xs font-sans-brutal font-bold uppercase tracking-widest bg-[#7B4DFF] text-white flex items-center justify-between cursor-pointer"
+                className="sm:hidden px-5 py-4 text-xs font-sans-brutal font-bold uppercase tracking-widest bg-[#7B4DFF] hover:bg-[#6938f0] text-white flex items-center justify-between transition-colors cursor-pointer"
               >
-                <span>CONTACT ME</span>
+                <span>{t.nav.contact}</span>
                 <ArrowRight size={15} />
               </button>
             </nav>

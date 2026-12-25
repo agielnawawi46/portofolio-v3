@@ -1,5 +1,6 @@
-import { ArrowRight, GitFork, Lock } from 'lucide-react'
-import { portfolioData, type Project } from '../data/portfolioData'
+import { ArrowRight, GitFork, Layout, Lock } from 'lucide-react'
+import { type Project } from '../data/portfolioData'
+import { useLanguage } from '../context/LanguageContext'
 import NeoModal from './NeoModal'
 
 interface AllProjectsModalProps {
@@ -13,13 +14,14 @@ export default function AllProjectsModal({
   onClose,
   onSelectProject,
 }: AllProjectsModalProps) {
-  const { projects } = portfolioData.en
+  const { data, t } = useLanguage()
+  const { projects } = data
 
   return (
     <NeoModal
       open={open}
       onClose={onClose}
-      title={`ALL PROJECTS (${projects.length})`}
+      title={`${t.modals.allProjectsTitle} (${projects.length})`}
       headerBg="bg-[#B6F336]"
       maxWidthClass="max-w-5xl"
     >
@@ -37,12 +39,19 @@ export default function AllProjectsModal({
                   onClose()
                   onSelectProject(project)
                 }}
-                aria-label={`Open details for ${project.title}`}
+                aria-label={`${t.projects.openDetailsPrefix} ${project.title}`}
                 className="w-full text-left bg-[#FF7EA5] p-3 border-b-[3px] border-black cursor-pointer group"
               >
                 <div className="relative h-44 border-2 border-black bg-[#FAF8F2] subtle-grid-bg overflow-hidden">
                   <span className="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 bg-black text-white font-mono-brutal text-[10px] font-bold uppercase">
                     0{idx + 1} • {project.category}
+                  </span>
+                  <span className="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 bg-[#FDE047] text-black border border-black font-mono-brutal text-[9px] font-bold uppercase inline-flex items-center gap-1">
+                    <Layout size={10} />
+                    <span>
+                      {t.projects.uiuxPrefix} {project.uiux.screens.length}{' '}
+                      {t.projects.uiuxScreensUnit}
+                    </span>
                   </span>
                   <div className="absolute inset-0 p-6 flex items-center justify-center">
                     <img
@@ -62,6 +71,9 @@ export default function AllProjectsModal({
                   <h3 className="font-display text-lg font-black uppercase text-black mb-1">
                     {project.title}
                   </h3>
+                  <p className="font-mono-brutal text-[10px] font-bold text-[#7B4DFF] uppercase tracking-wide mb-2">
+                    {project.uiux.layoutStyle}
+                  </p>
                   <p className="font-mono-brutal text-xs text-black/80 leading-relaxed mb-3">
                     {project.description}
                   </p>
@@ -91,7 +103,7 @@ export default function AllProjectsModal({
                     }}
                     className="nb-btn bg-[#B6F336] text-black px-3.5 py-1.5 text-[11px]"
                   >
-                    <span>VIEW DETAILS</span>
+                    <span>{t.modals.viewDetails}</span>
                     <ArrowRight size={13} />
                   </button>
 
@@ -103,12 +115,12 @@ export default function AllProjectsModal({
                       className="inline-flex items-center gap-1.5 font-mono-brutal text-xs font-bold text-black hover:text-[#7B4DFF]"
                     >
                       <GitFork size={13} />
-                      <span>GITHUB</span>
+                      <span>{t.modals.github}</span>
                     </a>
                   ) : (
                     <span className="inline-flex items-center gap-1.5 font-mono-brutal text-[10px] font-bold uppercase text-black/65">
                       <Lock size={12} />
-                      <span>INTERNAL</span>
+                      <span>{t.modals.internal}</span>
                     </span>
                   )}
                 </div>

@@ -1,5 +1,5 @@
 import { Download, MapPin, Printer } from 'lucide-react'
-import { portfolioData } from '../data/portfolioData'
+import { useLanguage } from '../context/LanguageContext'
 import NeoModal from './NeoModal'
 
 interface ResumeModalProps {
@@ -8,7 +8,8 @@ interface ResumeModalProps {
 }
 
 export default function ResumeModal({ open, onClose }: ResumeModalProps) {
-  const { personal, projects, experiences } = portfolioData.en
+  const { data, t } = useLanguage()
+  const { personal, projects, experiences } = data
   const workExperiences = experiences.filter((e) => e.type === 'work')
   const educationExperiences = experiences.filter((e) => e.type === 'education')
 
@@ -20,7 +21,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
     <NeoModal
       open={open}
       onClose={onClose}
-      title="CURRICULUM VITAE // AGIEL NAWAWI"
+      title={t.modals.cvHeaderTitle}
       headerBg="bg-[#B6F336]"
       maxWidthClass="max-w-4xl"
       printRoot
@@ -32,7 +33,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border-2 border-black shadow-[2px_2px_0px_#000] font-mono-brutal text-[10px] font-bold uppercase hover:bg-[#FF7EA5] transition-colors cursor-pointer"
           >
             <Printer size={13} />
-            <span className="hidden sm:inline">PRINT / SAVE PDF</span>
+            <span className="hidden sm:inline">{t.modals.printPdf}</span>
           </button>
           <a
             href={personal.cvUrl}
@@ -40,12 +41,12 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#7B4DFF] text-white border-2 border-black shadow-[2px_2px_0px_#000] font-mono-brutal text-[10px] font-bold uppercase hover:bg-[#6938f0] transition-colors"
           >
             <Download size={13} />
-            <span>DOWNLOAD PDF</span>
+            <span>{t.modals.downloadPdf}</span>
           </a>
         </div>
       }
     >
-      <div className="p-6 sm:p-10 bg-white space-y-6 text-black">
+      <div className="p-6 sm:p-10 print:p-0 bg-white space-y-6 print:space-y-4 text-black">
         {/* CV Header */}
         <header className="pb-5 border-b-[3px] border-black flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
@@ -53,7 +54,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
               {personal.name}
             </h1>
             <p className="font-sans-brutal text-xs sm:text-sm font-bold uppercase tracking-wider text-[#7B4DFF] mt-1">
-              Semester 5 Informatics Engineering Student | Full-Stack Web Developer
+              {t.modals.cvSubtitle}
             </p>
           </div>
           <div className="font-mono-brutal text-[11px] space-y-0.5 sm:text-right">
@@ -66,7 +67,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
         {/* Summary */}
         <section>
           <h2 className="font-display text-sm font-black uppercase tracking-wider mb-2 px-2 py-0.5 bg-[#B6F336] border-2 border-black w-fit">
-            PROFESSIONAL SUMMARY
+            {t.modals.summary}
           </h2>
           <p className="font-mono-brutal text-xs leading-relaxed text-black/85">
             {personal.longBio.join(' ')}
@@ -76,7 +77,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
         {/* Work & Internship Experience */}
         <section>
           <h2 className="font-display text-sm font-black uppercase tracking-wider mb-3 px-2 py-0.5 bg-[#FF7EA5] border-2 border-black w-fit">
-            WORK &amp; INTERNSHIP EXPERIENCE
+            {t.modals.workExp}
           </h2>
           <div className="space-y-4">
             {workExperiences.map((exp) => (
@@ -113,15 +114,15 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
         {/* Technical Skills */}
         <section>
           <h2 className="font-display text-sm font-black uppercase tracking-wider mb-3 px-2 py-0.5 bg-[#FDE047] border-2 border-black w-fit">
-            TECHNICAL SKILLS
+            {t.modals.techSkills}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono-brutal text-xs">
             <div className="p-3 border-2 border-black bg-[#F7F7F5]">
-              <strong className="block uppercase text-[10px] mb-1">Languages &amp; Frontend</strong>
+              <strong className="block uppercase text-[10px] mb-1">{t.modals.langFrontend}</strong>
               <span>HTML5, CSS3, JavaScript (ES6+), TypeScript, React, Next.js, Tailwind CSS, Alpine.js, Chart.js, Axios, Bootstrap, Laravel Blade</span>
             </div>
             <div className="p-3 border-2 border-black bg-[#F7F7F5]">
-              <strong className="block uppercase text-[10px] mb-1">Backend, Databases &amp; Tools</strong>
+              <strong className="block uppercase text-[10px] mb-1">{t.modals.backendDbTools}</strong>
               <span>PHP 8.3+, Laravel 13, Python, Django, Node.js, Express.js, REST API, Socialite SSO, Spatie RBAC, DomPDF, PHPWord, MySQL, SQLite, PHPUnit, Git, VS Code</span>
             </div>
           </div>
@@ -130,7 +131,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
         {/* Project Experience */}
         <section>
           <h2 className="font-display text-sm font-black uppercase tracking-wider mb-3 px-2 py-0.5 bg-[#7B4DFF] text-white border-2 border-black w-fit">
-            PROJECT EXPERIENCE
+            {t.modals.projectExp}
           </h2>
           <div className="space-y-4">
             {projects.map((proj) => (
@@ -155,7 +156,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 pt-2">
           <section className="md:col-span-8">
             <h2 className="font-display text-sm font-black uppercase tracking-wider mb-3 px-2 py-0.5 bg-[#B6F336] border-2 border-black w-fit">
-              EDUCATION
+              {t.modals.education}
             </h2>
             <div className="space-y-3">
               {educationExperiences.map((exp) => (
@@ -174,7 +175,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
 
           <section className="md:col-span-4">
             <h2 className="font-display text-sm font-black uppercase tracking-wider mb-3 px-2 py-0.5 bg-white border-2 border-black w-fit">
-              LANGUAGES
+              {t.modals.languages}
             </h2>
             <ul className="font-mono-brutal text-xs space-y-1.5">
               {personal.languages.map((lang) => (

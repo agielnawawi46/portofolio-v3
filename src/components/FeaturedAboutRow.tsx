@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, ChevronLeft, ChevronRight, MapPin } from 'lucide-react'
-import { portfolioData, type Project, type FocusSection } from '../data/portfolioData'
+import { ArrowRight, ChevronLeft, ChevronRight, Layout, MapPin } from 'lucide-react'
+import { type Project, type FocusSection } from '../data/portfolioData'
+import { useLanguage } from '../context/LanguageContext'
 import SectionFocusVeil from './SectionFocusVeil'
 
 interface FeaturedAboutRowProps {
@@ -19,7 +20,8 @@ export default function FeaturedAboutRow({
   onOpenAllProjects,
   onOpenFullProfile,
 }: FeaturedAboutRowProps) {
-  const { projects, personal, skills } = portfolioData.en
+  const { data, t } = useLanguage()
+  const { projects, personal, skills } = data
   const [activeIndex, setActiveIndex] = useState(0)
   const [direction, setDirection] = useState(1)
 
@@ -43,12 +45,16 @@ export default function FeaturedAboutRow({
     setActiveIndex(index)
   }
 
-  const statItems = [
-    { value: `${projects.length}+`, label: 'PROJECTS BUILT', dot: 'bg-[#FF7EA5]' },
-    { value: 'SEM 5', label: 'INFORMATICS', dot: 'bg-[#7B4DFF]' },
-    { value: `${skills.length}+`, label: 'TECH STACK', dot: 'bg-[#B6F336]' },
-    { value: 'OPEN', label: 'FOR WORK', dot: 'bg-[#FDE047]' },
-  ]
+  const statItems = t.about.stats.map((stat) => ({
+    value:
+      'valueKey' in stat
+        ? stat.valueKey === 'projects'
+          ? `${projects.length}+`
+          : `${skills.length}+`
+        : stat.value,
+    label: stat.label,
+    dot: stat.dot,
+  }))
 
   return (
     <section className="grid grid-cols-1 lg:grid-cols-12 lg:min-h-[calc(100vh-59px)] border-b-[3px] border-black">
@@ -74,14 +80,14 @@ export default function FeaturedAboutRow({
         >
           <div>
             <h2 className="font-display text-xl sm:text-2xl font-black uppercase tracking-tight text-black">
-              FEATURED PROJECTS
+              {t.projects.heading}
             </h2>
             <button
               type="button"
               onClick={onOpenAllProjects}
               className="nb-btn bg-white text-black px-3.5 py-1.5 text-[11px] mt-2"
             >
-              <span>VIEW ALL PROJECTS</span>
+              <span>{t.projects.viewAll}</span>
               <ArrowRight size={13} strokeWidth={2.5} />
             </button>
           </div>
@@ -92,7 +98,7 @@ export default function FeaturedAboutRow({
               type="button"
               onClick={goPrev}
               className="size-9 bg-[#FF7EA5] border-2 border-black shadow-[3px_3px_0px_#000] flex items-center justify-center hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer"
-              aria-label="Previous project"
+              aria-label={t.projects.prev}
             >
               <ChevronLeft size={18} strokeWidth={2.75} />
             </button>
@@ -100,7 +106,7 @@ export default function FeaturedAboutRow({
               type="button"
               onClick={goNext}
               className="size-9 bg-[#FF7EA5] border-2 border-black shadow-[3px_3px_0px_#000] flex items-center justify-center hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer"
-              aria-label="Next project"
+              aria-label={t.projects.next}
             >
               <ChevronRight size={18} strokeWidth={2.75} />
             </button>
@@ -130,12 +136,21 @@ export default function FeaturedAboutRow({
                 type="button"
                 onClick={() => onSelectProject(currentProject)}
                 className="w-full text-left flex-1 flex flex-col bg-[#FF7EA5] p-3 sm:p-3.5 border-b-[3px] border-black cursor-pointer group"
-                aria-label={`Open details for ${currentProject.title}`}
+                aria-label={`${t.projects.openDetailsPrefix} ${currentProject.title}`}
               >
                 <div className="relative w-full flex-1 min-h-[200px] sm:min-h-[225px] lg:min-h-[215px] xl:min-h-[240px] border-[3px] border-black bg-[#FAF8F2] overflow-hidden subtle-grid-bg">
                   {/* Index & Category Tag */}
                   <span className="absolute top-3 left-3 z-10 px-2.5 py-0.5 bg-black text-white font-mono-brutal text-[10px] font-bold uppercase tracking-wider">
                     0{activeIndex + 1} / {currentProject.category}
+                  </span>
+
+                  {/* UI/UX Preview Indicator Tag */}
+                  <span className="absolute top-3 right-3 z-10 px-2 py-0.5 bg-[#FDE047] text-black border-2 border-black font-mono-brutal text-[9px] sm:text-[10px] font-bold uppercase tracking-wider inline-flex items-center gap-1">
+                    <Layout size={11} />
+                    <span>
+                      {t.projects.uiuxPrefix} {currentProject.uiux.screens.length}{' '}
+                      {t.projects.uiuxScreensUnit}
+                    </span>
                   </span>
 
                   {/* Absolute centered stage keeps card height 100% identical across all image aspect ratios */}
@@ -172,7 +187,7 @@ export default function FeaturedAboutRow({
                   ))}
                   {currentProject.techStack.length > 5 && (
                     <span className="px-2.5 py-1 bg-[#B6F336] border-2 border-black font-mono-brutal text-[10px] font-bold text-black">
-                      +{currentProject.techStack.length - 5} MORE
+                      +{currentProject.techStack.length - 5} {t.projects.moreCount}
                     </span>
                   )}
                 </div>
@@ -183,7 +198,7 @@ export default function FeaturedAboutRow({
                   onClick={() => onSelectProject(currentProject)}
                   className="nb-btn bg-white text-black px-4 py-2 text-[11px]"
                 >
-                  <span>VIEW DETAILS</span>
+                  <span>{t.projects.viewDetails}</span>
                   <ArrowRight size={13} strokeWidth={2.5} />
                 </button>
               </div>
@@ -200,7 +215,7 @@ export default function FeaturedAboutRow({
                 key={proj.id}
                 type="button"
                 onClick={() => goTo(idx)}
-                aria-label={`Show project ${idx + 1}: ${proj.title}`}
+                aria-label={`${t.projects.showProjectPrefix} ${idx + 1}: ${proj.title}`}
                 className={`size-2.5 rounded-full border-2 border-black transition-transform cursor-pointer ${isCurrent ? 'bg-black scale-110' : 'bg-white hover:bg-[#FF7EA5]'
                   }`}
               />
@@ -214,7 +229,7 @@ export default function FeaturedAboutRow({
           active={isProjectsBlurred}
           onClear={onClearFocus}
           zIndexClass="z-20"
-          label="Restore focus to Featured Projects section"
+          label={t.veil.projects}
         />
       </div>
 
@@ -238,7 +253,7 @@ export default function FeaturedAboutRow({
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="font-display text-xl sm:text-2xl font-black uppercase tracking-tight text-black"
         >
-          ABOUT ME
+          {t.about.heading}
         </motion.h2>
 
         {/* Uniform 3-Card Bento Stack matching Reference Column Rhythm */}
@@ -253,7 +268,7 @@ export default function FeaturedAboutRow({
           >
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <span className="font-mono-brutal text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 bg-[#7B4DFF] text-white border border-black">
-                WHO AM I?
+                {t.about.whoAmI}
               </span>
               <span className="inline-flex items-center gap-1 font-mono-brutal text-[10px] font-bold text-black/75">
                 <MapPin size={11} />
@@ -302,36 +317,35 @@ export default function FeaturedAboutRow({
             className="border-[2.5px] border-black bg-white shadow-[4px_4px_0px_#000] p-4"
           >
             <p className="font-mono-brutal text-[10px] font-bold uppercase tracking-widest text-black/70 mb-2">
-              END-TO-END SPECIALTIES
+              {t.about.specialtiesTitle}
             </p>
             <ul className="font-mono-brutal text-[11px] space-y-1.5 text-black">
-              <li className="flex items-center gap-2">
-                <span className="size-2 bg-[#7B4DFF] border border-black shrink-0" />
-                <span>Next.js, React &amp; Tailwind UI</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="size-2 bg-[#FF7EA5] border border-black shrink-0" />
-                <span>Laravel, Express.js &amp; Django APIs</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="size-2 bg-[#B6F336] border border-black shrink-0" />
-                <span>MySQL &amp; SQLite Architecture</span>
-              </li>
+              {t.about.specialties.map((item, idx) => {
+                const dotBg =
+                  idx === 0 ? 'bg-[#7B4DFF]' : idx === 1 ? 'bg-[#FF7EA5]' : 'bg-[#B6F336]'
+                return (
+                  <li key={item} className="flex items-center gap-2">
+                    <span className={`size-2 ${dotBg} border border-black shrink-0`} />
+                    <span>{item}</span>
+                  </li>
+                )
+              })}
             </ul>
           </motion.div>
         </div>
 
         {/* Bottom CTA Button */}
         <motion.button
+          id="about-profile-btn"
           type="button"
           onClick={onOpenFullProfile}
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.15 }}
           transition={{ duration: 0.42, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-          className="nb-btn w-full bg-white text-black px-4 py-2.5 text-[11px] justify-between"
+          className="nb-btn self-start bg-white text-black px-5 py-2.5 text-[11px]"
         >
-          <span>VIEW FULL PROFILE</span>
+          <span>{t.about.viewProfile}</span>
           <ArrowRight size={14} strokeWidth={2.5} />
         </motion.button>
         </div>
@@ -341,7 +355,7 @@ export default function FeaturedAboutRow({
           active={isAboutBlurred}
           onClear={onClearFocus}
           zIndexClass="z-20"
-          label="Restore focus to About Me section"
+          label={t.veil.about}
         />
       </aside>
     </section>

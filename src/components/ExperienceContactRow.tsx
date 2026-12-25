@@ -1,6 +1,7 @@
+import { Fragment } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
-import { portfolioData } from '../data/portfolioData'
+import { useLanguage } from '../context/LanguageContext'
 import SectionFocusVeil from './SectionFocusVeil'
 
 interface ExperienceContactRowProps {
@@ -16,7 +17,8 @@ export default function ExperienceContactRow({
   onOpenResume,
   onOpenContact,
 }: ExperienceContactRowProps) {
-  const { experiences } = portfolioData.en
+  const { data, t } = useLanguage()
+  const { experiences } = data
   // Show Work/Internship + College milestones on main timeline; full schooling & addresses appear in ResumeModal
   const featuredTimeline = experiences.filter(
     (exp) => exp.type === 'work' || exp.id === 'exp-001'
@@ -37,7 +39,7 @@ export default function ExperienceContactRow({
         <div className="md:w-[220px] lg:w-[240px] shrink-0 bg-[#FF7EA5] p-6 sm:p-8 border-b-[3px] md:border-b-0 md:border-r-[3px] border-black flex flex-col justify-center">
           <div className={`section-focus-content ${isBlurred ? 'section-focus-blurred' : ''}`}>
             <h2 className="font-display text-lg sm:text-xl font-black uppercase tracking-tight text-black">
-              EXPERIENCE
+              {t.experience.heading}
             </h2>
             <span className="inline-block mt-1.5 text-black" aria-hidden="true">
               <ArrowRight size={20} strokeWidth={2.5} />
@@ -104,7 +106,7 @@ export default function ExperienceContactRow({
               onClick={onOpenResume}
               className="nb-btn bg-white text-[#7B4DFF] px-5 py-3 text-xs"
             >
-              <span>VIEW FULL RESUME</span>
+              <span>{t.experience.viewResume}</span>
               <ArrowRight size={14} strokeWidth={2.5} />
             </button>
           </motion.div>
@@ -115,7 +117,7 @@ export default function ExperienceContactRow({
       {/* ══════════════════════════════════════════════════
           RIGHT 4 COLS: PURPLE CTA + PINK STARBURST
       ══════════════════════════════════════════════════ */}
-      <div className="lg:col-span-4 purple-grid-bg relative overflow-hidden px-7 pt-9 pb-24 sm:px-10 sm:pt-10 sm:pb-28 flex flex-col justify-start min-h-[280px]">
+      <div className="lg:col-span-4 purple-grid-bg relative overflow-hidden px-6 pt-9 pb-24 sm:px-8 sm:pt-10 sm:pb-28 lg:px-6 xl:px-8 2xl:px-9 flex flex-col justify-start min-h-[280px]">
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -125,22 +127,21 @@ export default function ExperienceContactRow({
             isBlurred ? 'section-focus-blurred' : ''
           }`}
         >
-          <h2 className="font-display text-[2.1rem] sm:text-[2.65rem] md:text-[2.85rem] lg:text-[2.25rem] xl:text-[2.85rem] font-black uppercase text-white leading-[1.05] tracking-tight mb-7">
-            LET&apos;S BUILD
-            <br />
-            SOMETHING
-            <br />
-            AMAZING
-            <br />
-            TOGETHER.
+          <h2 className="font-display text-[2.35rem] sm:text-[3.5rem] md:text-[4rem] lg:text-[2.4rem] xl:text-[2.95rem] 2xl:text-[3.65rem] font-black uppercase text-white leading-[1.02] tracking-tight mb-7">
+            {t.experience.ctaLines.map((line, idx) => (
+              <Fragment key={line}>
+                {idx > 0 && <br />}
+                {line}
+              </Fragment>
+            ))}
           </h2>
 
           <button
             type="button"
             onClick={onOpenContact}
-            className="nb-btn bg-white text-black px-7 py-3.5 text-[13px]"
+            className="nb-btn bg-white text-black px-7 py-3.5 xl:px-8 xl:py-4 text-[13px] xl:text-sm"
           >
-            <span>GET IN TOUCH</span>
+            <span>{t.experience.getInTouch}</span>
             <ArrowRight size={15} strokeWidth={2.5} />
           </button>
         </motion.div>
@@ -169,7 +170,7 @@ export default function ExperienceContactRow({
         active={isBlurred}
         onClear={onClearFocus}
         zIndexClass="z-20"
-        label="Restore focus to Experience section"
+        label={t.veil.experience}
       />
     </section>
   )
