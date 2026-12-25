@@ -77,7 +77,7 @@ export default function HeroSection({
       aria-label="Hero section"
     >
       {/* ── LEFT COLUMN: Grid Canvas + Intro + CTAs ── */}
-      <div className="hero-grid-bg px-5 py-4 sm:px-7 sm:py-5 md:px-6 md:py-5 lg:px-7 lg:py-6 xl:px-8 xl:py-7 2xl:px-10 border-b-[3px] md:border-b-0 md:border-r-[3px] border-black flex flex-col justify-center">
+      <div className="hero-grid-bg px-5 py-3 sm:px-7 sm:py-4 md:px-6 md:py-5 lg:px-7 lg:py-6 xl:px-8 xl:py-7 2xl:px-10 border-b-[3px] md:border-b-0 md:border-r-[3px] border-black flex flex-col justify-center">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -86,26 +86,26 @@ export default function HeroSection({
           className={`w-full max-w-none section-focus-content ${isBlurred ? 'section-focus-blurred' : ''}`}
         >
           {/* Purple Greeting Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-0.5 sm:px-3.5 sm:py-1 lg:px-4 lg:py-1.5 xl:px-5 xl:py-2 bg-[#7B4DFF] text-white -rotate-1 mb-2 sm:mb-3 lg:mb-5 xl:mb-6">
-            <span className="font-mono-brutal text-[10px] sm:text-xs lg:text-[13px] xl:text-[15px] font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 sm:px-4 sm:py-1.5 lg:px-4 lg:py-1.5 xl:px-5 xl:py-2 bg-[#7B4DFF] text-white -rotate-1 mb-2.5 sm:mb-3 lg:mb-5 xl:mb-6">
+            <span className="font-mono-brutal text-[11px] sm:text-sm lg:text-[14px] xl:text-[15px] font-bold uppercase tracking-wider">
               {t.hero.greeting} {personal.firstName} 👋
             </span>
           </div>
 
           {/* Heavy Neo-Brutalist Display Title */}
-          <h1 className="font-display text-[1.8rem] sm:text-4xl md:text-[2.45rem] lg:text-[3.5rem] xl:text-[4.45rem] 2xl:text-[5.35rem] font-black uppercase leading-[0.92] tracking-tight text-black mb-2 sm:mb-3 lg:mb-5 xl:mb-6">
+          <h1 className="font-display text-[2.25rem] sm:text-[2.75rem] md:text-[2.45rem] lg:text-[3.5rem] xl:text-[4.45rem] 2xl:text-[5.35rem] font-black uppercase leading-[0.92] tracking-tight text-black mb-2.5 sm:mb-3 lg:mb-5 xl:mb-6">
             {t.hero.titleLine1}
             <br />
             {t.hero.titleLine2}
           </h1>
 
           {/* Concise Bio */}
-          <p className="font-mono-brutal text-[11.5px] sm:text-xs md:text-[13px] lg:text-[16px] xl:text-[18.5px] 2xl:text-[20px] leading-snug sm:leading-relaxed text-black/85 mb-3 sm:mb-4 lg:mb-7 xl:mb-8 max-w-3xl">
+          <p className="font-mono-brutal text-[13px] sm:text-sm md:text-[13.5px] lg:text-[16px] xl:text-[18.5px] 2xl:text-[20px] leading-snug sm:leading-relaxed text-black/85 mb-3.5 sm:mb-4 lg:mb-7 xl:mb-8 max-w-3xl">
             {personal.shortBio}
           </p>
 
           {/* Primary Action Buttons */}
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 xl:gap-4 mb-3 sm:mb-4 lg:mb-7 xl:mb-9">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 xl:gap-4 mb-3.5 sm:mb-4 lg:mb-7 xl:mb-9">
             <a
               href="#projects"
               onClick={(e) => {
@@ -114,30 +114,30 @@ export default function HeroSection({
                 smoothScrollToSection('projects', 680)
                 window.history.replaceState(null, '', '#projects')
               }}
-              className="nb-btn bg-[#B6F336] text-black px-4 py-2 sm:px-5 sm:py-2.5 lg:px-6 lg:py-3.5 xl:px-8 xl:py-4 text-[11px] sm:text-xs lg:text-sm xl:text-[15px] 2xl:text-base"
+              className="nb-btn bg-[#B6F336] text-black px-3.5 py-2.5 sm:px-5 sm:py-3 lg:px-6 lg:py-3.5 xl:px-8 xl:py-4 text-[11.5px] sm:text-[13px] lg:text-sm xl:text-[15px] 2xl:text-base"
             >
               <span>{t.hero.viewWork}</span>
-              <ArrowUpRight className="size-3.5 sm:size-4 xl:size-5" strokeWidth={2.75} />
+              <ArrowUpRight className="size-4 xl:size-5" strokeWidth={2.75} />
             </a>
 
             <button
               type="button"
               onClick={onOpenResume}
-              className="nb-btn bg-white text-black px-4 py-2 sm:px-5 sm:py-2.5 lg:px-6 lg:py-3.5 xl:px-8 xl:py-4 text-[11px] sm:text-xs lg:text-sm xl:text-[15px] 2xl:text-base"
+              className="nb-btn bg-white text-black px-3.5 py-2.5 sm:px-5 sm:py-3 lg:px-6 lg:py-3.5 xl:px-8 xl:py-4 text-[11.5px] sm:text-[13px] lg:text-sm xl:text-[15px] 2xl:text-base"
             >
               <span>{t.hero.downloadCv}</span>
-              <ArrowDown className="size-3.5 sm:size-4 xl:size-5" strokeWidth={2.75} />
+              <ArrowDown className="size-4 xl:size-5" strokeWidth={2.75} />
             </button>
           </div>
 
           {/* Connect With Me Row */}
           <div>
-            <p className="font-mono-brutal text-[10px] lg:text-xs xl:text-[13px] font-bold uppercase tracking-widest text-black/75 mb-1.5 sm:mb-2 lg:mb-3 xl:mb-3.5">
+            <p className="font-mono-brutal text-[11px] sm:text-xs lg:text-xs xl:text-[13px] font-bold uppercase tracking-widest text-black/75 mb-2 sm:mb-2.5 lg:mb-3 xl:mb-3.5">
               {t.hero.connectWithMe}
             </p>
             <SocialButtonsRow
               onEmailClick={onOpenContact}
-              sizeClass="size-8 sm:size-9 lg:size-11 xl:size-12 xl:[&_svg]:size-[22px]"
+              sizeClass="size-10 sm:size-11 lg:size-11 xl:size-12 [&_svg]:size-[19px] sm:[&_svg]:size-[20px] xl:[&_svg]:size-[22px]"
             />
           </div>
         </motion.div>
